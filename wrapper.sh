@@ -71,7 +71,7 @@ wait_for_repo_health() {
 
         echo "⏳ Waiting for container '$name'..."
         local attempt=0
-        local max_attempts=40
+        local max_attempts=80
         until [[ "$(sudo docker inspect -f '{{.State.Health.Status}}' "$c")" == "healthy" ]]; do
             attempt=$((attempt + 1))
             if [[ $attempt -ge $max_attempts ]]; then
