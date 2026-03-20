@@ -28,11 +28,13 @@ Decimal phases appear between their surrounding integers in numeric order.
 **Requirements**: PREREQ-01, PREREQ-02, PREREQ-03, PREREQ-04
 **Success Criteria** (what must be TRUE):
   1. README has a system requirements section listing Docker version, minimum RAM (16GB), disk (30GB), and required tools (openssl, envsubst, gettext)
-  2. `.env.example` exists with all 15+ variables documented, grouped by service, with sensible defaults
-  3. README has a numbered `/etc/hosts` step with a `ping twake.local` verification command
+  2. `.env.example` exists with the 3 user-facing variables documented with sensible defaults
+  3. README has a grouped `/etc/hosts` copy-paste block with a `ping` verification command
   4. README documents the Docker registry login command for Linagora's private registry and includes a skip-LinShare fallback path for users without credentials
   5. A newcomer following the README can confirm every prerequisite is satisfied before running any `docker compose` command
-**Plans**: TBD
+**Plans:** 1 plan
+Plans:
+- [ ] 01-01-PLAN.md — Create .env.example and rewrite README prerequisites section
 
 ### Phase 2: SSL & Network Foundation
 **Goal**: SSL certificates are generated and the CA is trusted in the OS and browser before any service starts
@@ -106,11 +108,11 @@ Decimal phases appear between their surrounding integers in numeric order.
 ## Progress
 
 **Execution Order:**
-Phases execute sequentially in numeric order: 1 → 2 → 3 → 4 → 5 → 6 → 7
+Phases execute sequentially in numeric order: 1 -> 2 -> 3 -> 4 -> 5 -> 6 -> 7
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Prerequisites | 0/? | Not started | - |
+| 1. Prerequisites | 0/1 | Planning complete | - |
 | 2. SSL & Network Foundation | 0/? | Not started | - |
 | 3. Database Layer | 0/? | Not started | - |
 | 4. Auth & Proxy Layer | 0/? | Not started | - |
