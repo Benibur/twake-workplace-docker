@@ -325,12 +325,24 @@ example:
 
 #### Step 1: Start Databases
 
-- Navigate to the database directory and start the services:
+Start the database layer (8 services: LDAP, PostgreSQL, Valkey, CouchDB, MongoDB, RabbitMQ, Cassandra, MinIO):
 
 ```bash
-cd twake_db
-./compose-wrapper.sh up -d
-cd ..
+./wrapper.sh up -d twake_db
+```
+
+This command pulls images, starts all 8 containers, and waits for each to pass its health check. **Expected wait: 3-5 minutes** (Cassandra is the slowest, with a 2-minute startup grace period).
+
+Verify all containers are healthy:
+
+```bash
+sudo docker compose -f twake_db/docker-compose.yml ps
+```
+
+All 8 containers should show `healthy` in the STATUS column. If any show `unhealthy` or `starting` after 5 minutes, check its logs:
+
+```bash
+sudo docker logs <container_name> --tail 30
 ```
 
 #### Step 2: Start Authentication & Proxy Layer
