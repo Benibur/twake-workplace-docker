@@ -3,13 +3,13 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: unknown
-stopped_at: Phase 2 context gathered
-last_updated: "2026-03-20T17:11:40.288Z"
+stopped_at: Completed 02-01-PLAN.md
+last_updated: "2026-03-20T17:37:49.519Z"
 progress:
   total_phases: 7
-  completed_phases: 1
-  total_plans: 1
-  completed_plans: 1
+  completed_phases: 2
+  total_plans: 2
+  completed_plans: 2
 ---
 
 # Project State
@@ -19,11 +19,11 @@ progress:
 See: .planning/PROJECT.md (updated 2026-03-20)
 
 **Core value:** A newcomer must be able to deploy the entire Twake Workplace stack by following the README alone, without prior knowledge of the codebase or its internals.
-**Current focus:** Phase 01 — prerequisites
+**Current focus:** Phase 02 — ssl-network-foundation
 
 ## Current Position
 
-Phase: 01 (prerequisites) — EXECUTING
+Phase: 02 (ssl-network-foundation) — EXECUTING
 Plan: 1 of 1
 
 ## Performance Metrics
@@ -47,6 +47,7 @@ Plan: 1 of 1
 
 *Updated after each plan completion*
 | Phase 01-prerequisites P01 | 2 | 2 tasks | 2 files |
+| Phase 02-ssl-network-foundation P01 | 2min | 2 tasks | 1 files |
 
 ## Accumulated Context
 
@@ -63,6 +64,7 @@ Recent decisions affecting current work:
 - [Phase 01-prerequisites]: /etc/hosts kept as manual copy-paste block — automation deferred to v2 DX-01
 - [Phase 01-prerequisites]: Registry skip path given equal visual weight — external users can proceed without Linagora credentials
 - [Phase 01-prerequisites]: vm.max_map_count documented in prerequisites to prevent silent TMail failure
+- [Phase 02-ssl-network-foundation]: Browser-only CA trust (no update-ca-certificates); auto-generation via compose-wrapper.sh only; Option A/B equal weight; docker network error explained not suppressed
 
 ### Pending Todos
 
@@ -76,6 +78,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-03-20T17:11:40.286Z
-Stopped at: Phase 2 context gathered
-Resume file: .planning/phases/02-ssl-network-foundation/02-CONTEXT.md
+Last session: 2026-03-20T17:37:49.517Z
+Stopped at: Completed 02-01-PLAN.md
+Resume file: None

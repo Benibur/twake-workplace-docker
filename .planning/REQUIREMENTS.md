@@ -16,8 +16,8 @@ Requirements for the audit. Phases map to README deployment steps. Infrastructur
 
 ### SSL & Certificates
 
-- [ ] **SSL-01**: README documents when and how SSL certificates are generated (which script, which step)
-- [ ] **SSL-02**: CA trust instructions (OS + browser) appear BEFORE any service startup steps
+- [x] **SSL-01**: README documents when and how SSL certificates are generated (which script, which step)
+- [x] **SSL-02**: CA trust instructions (OS + browser) appear BEFORE any service startup steps
 
 ### Documentation
 
@@ -72,8 +72,8 @@ Deferred to future work. Tracked but not in current scope.
 | PREREQ-02 | Phase 1 — Prerequisites | Complete |
 | PREREQ-03 | Phase 1 — Prerequisites | Complete |
 | PREREQ-04 | Phase 1 — Prerequisites | Complete |
-| SSL-01 | Phase 2 — SSL & Network Foundation | Pending |
-| SSL-02 | Phase 2 — SSL & Network Foundation | Pending |
+| SSL-01 | Phase 2 — SSL & Network Foundation | Complete |
+| SSL-02 | Phase 2 — SSL & Network Foundation | Complete |
 | DEPLOY-01 | Phase 3 — Database Layer | Pending |
 | DEPLOY-02 | Phase 4 — Auth & Proxy Layer | Pending |
 | DEPLOY-03 | Phase 5 — Core Applications | Pending |
