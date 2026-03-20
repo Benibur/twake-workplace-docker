@@ -71,19 +71,139 @@ The wrapper generates configuration files dynamically based on the domain specif
 
 ## Prerequisites
 
-- **Docker** and **Docker Compose** installed.
+### System Requirements
 
-## Configuration
+| Requirement | Minimum | Recommended | Verify Command |
+|-------------|---------|-------------|----------------|
+| Docker Engine | 20.10+ | latest | `docker --version` |
+| Docker Compose | v2.0+ (plugin) | latest | `docker compose version` |
+| RAM | 16 GB | 32 GB | `free -h` |
+| Disk space | 30 GB free | 50 GB free | `df -h .` |
+| CPU cores | 4 | 8 | `nproc` |
+| openssl | any | - | `openssl version` |
+| envsubst (gettext) | any | - | `envsubst --version` |
 
-- **Domains**: The stack is configured for `*.twake.local` domain. Configure your `/etc/hosts` with:
+If `envsubst` is not installed:
 
 ```bash
-127.0.0.1  linshare.twake.local admin-linshare.twake.local upload-request-linshare.twake.local meet.twake.local onlyoffice.twake.local calendar.twake.local contacts.twake.local account.twake.local excal.twake.local mail.twake.local jmap.twake.local
-127.0.0.1  oauthcallback.twake.local manager.twake.local auth.twake.local tcalendar-side-service.twake.local sabre-dav.twake.local
+# Ubuntu/Debian
+sudo apt install gettext-base
+
+# Fedora/RHEL
+sudo dnf install gettext
+```
+
+### Kernel Configuration
+
+OpenSearch (used by the TMail service) requires a kernel parameter increase. Set it now to avoid a failure later:
+
+```bash
+# Set for current session
+sudo sysctl -w vm.max_map_count=262144
+
+# Make permanent (survives reboot)
+echo "vm.max_map_count=262144" | sudo tee -a /etc/sysctl.conf
+```
+
+Verify: `sysctl vm.max_map_count` should output `vm.max_map_count = 262144`
+
+### Docker Permissions (sudo)
+
+`wrapper.sh` uses `sudo docker compose` for all operations. Before proceeding, ensure one of the following:
+
+- You have passwordless sudo configured, OR
+- You are prepared to enter your password when prompted, OR
+- You are a member of the `docker` group (note: `wrapper.sh` still calls `sudo`, so sudo must be available)
+
+Verify: `sudo docker info` must complete without error.
+
+### Environment Variables
+
+Copy the example environment file and adjust if needed:
+
+```bash
+cp .env.example .env
+```
+
+The default values work out of the box for local development with `twake.local`. Only 3 variables exist:
+
+- `BASE_DOMAIN` — the root domain for all services (default: `twake.local`)
+- `LDAP_BASE_DN` — LDAP distinguished name, must match `BASE_DOMAIN` (e.g., `dc=twake,dc=local`)
+- `MAIL_DOMAIN` — mail domain for TMail, typically the same as `BASE_DOMAIN`
+
+If you use a custom domain, update all three values to stay consistent.
+
+### /etc/hosts Configuration
+
+All services run on localhost behind a reverse proxy. Add the following entries to `/etc/hosts` (requires sudo):
+
+```
+# Twake Workplace — add all lines below to /etc/hosts
+# sudo nano /etc/hosts  (or your preferred editor)
+
+# Auth, SSO, and reverse proxy
+127.0.0.1  auth.twake.local oauthcallback.twake.local manager.twake.local traefik.twake.local
+
+# Account management
+127.0.0.1  account.twake.local contacts.twake.local
+
+# Meet (video conferencing)
+127.0.0.1  meet.twake.local
+
+# LinShare (file sharing — requires registry login, see below)
+127.0.0.1  linshare.twake.local admin-linshare.twake.local upload-request-linshare.twake.local
+
+# OnlyOffice (document editing)
+127.0.0.1  onlyoffice.twake.local
+
+# Calendar
+127.0.0.1  calendar.twake.local excal.twake.local calendar-ng.twake.local tcalendar-side-service.twake.local sabre-dav.twake.local
+
+# TMail (email)
+127.0.0.1  mail.twake.local jmap.twake.local
+
+# Chat (Matrix-based messaging)
+127.0.0.1  chat.twake.local matrix.twake.local tom.twake.local fed.twake.local
+
+# Cozy Stack — user workspaces (user1, user2, user3)
 127.0.0.1  user1.twake.local user1-home.twake.local user1-linshare.twake.local user1-drive.twake.local user1-settings.twake.local user1-mail.twake.local user1-chat.twake.local user1-notes.twake.local user1-dataproxy.twake.local
 127.0.0.1  user2.twake.local user2-home.twake.local user2-linshare.twake.local user2-drive.twake.local user2-settings.twake.local user2-mail.twake.local user2-chat.twake.local user2-notes.twake.local user2-dataproxy.twake.local
 127.0.0.1  user3.twake.local user3-home.twake.local user3-linshare.twake.local user3-drive.twake.local user3-settings.twake.local user3-mail.twake.local user3-chat.twake.local user3-notes.twake.local user3-dataproxy.twake.local
-127.0.0.1  chat.twake.local matrix.twake.local tom.twake.local fed.twake.local traefik.twake.local calendar-ng.twake.local
+```
+
+Verify that `/etc/hosts` is configured correctly:
+
+```bash
+# Verify /etc/hosts is configured correctly
+ping -c1 auth.twake.local
+# Expected: PING auth.twake.local (127.0.0.1)
+```
+
+### Docker Registry Access
+
+**Option A — With Linagora credentials (for LinShare):**
+
+```bash
+docker login docker-registry.linagora.com:5000
+# Enter your Linagora username and password when prompted
+```
+
+**Option B — Without Linagora credentials (skip LinShare):**
+
+If you do not have access to the Linagora Docker registry, skip the LinShare deployment step later. All other 8 service groups use public Docker Hub images and work without LinShare. Only 4 LinShare images require the private registry.
+
+### Prerequisites Quick Check
+
+Run these commands to confirm everything is set before proceeding:
+
+```bash
+# Quick prerequisite check
+docker compose version        # v2.0+
+openssl version               # any
+envsubst --version            # any
+sysctl vm.max_map_count       # 262144
+sudo docker info > /dev/null  # no error
+ping -c1 auth.twake.local     # 127.0.0.1
 ```
 
 ## Deployment Instructions
