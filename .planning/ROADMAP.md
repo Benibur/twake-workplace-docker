@@ -12,7 +12,7 @@ This roadmap drives a sequential, iterative deployment audit: fix prerequisites 
 
 Decimal phases appear between their surrounding integers in numeric order.
 
-- [ ] **Phase 1: Prerequisites** - System requirements, `.env`, `/etc/hosts`, and registry access documented and working
+- [x] **Phase 1: Prerequisites** - System requirements, `.env`, `/etc/hosts`, and registry access documented and working (completed 2026-03-20)
 - [ ] **Phase 2: SSL & Network Foundation** - Certificate generation and CA trust established before any service starts
 - [ ] **Phase 3: Database Layer** - twake_db starts cleanly and is verified healthy
 - [ ] **Phase 4: Auth & Proxy Layer** - twake_auth starts, LemonLDAP becomes healthy, SSL certs distributed
@@ -32,7 +32,7 @@ Decimal phases appear between their surrounding integers in numeric order.
   3. README has a grouped `/etc/hosts` copy-paste block with a `ping` verification command
   4. README documents the Docker registry login command for Linagora's private registry and includes a skip-LinShare fallback path for users without credentials
   5. A newcomer following the README can confirm every prerequisite is satisfied before running any `docker compose` command
-**Plans:** 1 plan
+**Plans:** 1/1 plans complete
 Plans:
 - [ ] 01-01-PLAN.md — Create .env.example and rewrite README prerequisites section
 
@@ -112,7 +112,7 @@ Phases execute sequentially in numeric order: 1 -> 2 -> 3 -> 4 -> 5 -> 6 -> 7
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Prerequisites | 0/1 | Planning complete | - |
+| 1. Prerequisites | 1/1 | Complete   | 2026-03-20 |
 | 2. SSL & Network Foundation | 0/? | Not started | - |
 | 3. Database Layer | 0/? | Not started | - |
 | 4. Auth & Proxy Layer | 0/? | Not started | - |

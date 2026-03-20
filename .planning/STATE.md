@@ -2,16 +2,14 @@
 gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
-status: planning
-stopped_at: Phase 1 context gathered
-last_updated: "2026-03-20T13:22:28.486Z"
-last_activity: 2026-03-20 — Roadmap created; ready to begin Phase 1 planning
+status: unknown
+stopped_at: Completed 01-prerequisites-01-PLAN.md
+last_updated: "2026-03-20T13:47:11.126Z"
 progress:
   total_phases: 7
-  completed_phases: 0
-  total_plans: 0
-  completed_plans: 0
-  percent: 0
+  completed_phases: 1
+  total_plans: 1
+  completed_plans: 1
 ---
 
 # Project State
@@ -21,16 +19,12 @@ progress:
 See: .planning/PROJECT.md (updated 2026-03-20)
 
 **Core value:** A newcomer must be able to deploy the entire Twake Workplace stack by following the README alone, without prior knowledge of the codebase or its internals.
-**Current focus:** Phase 1 — Prerequisites
+**Current focus:** Phase 01 — prerequisites
 
 ## Current Position
 
-Phase: 1 of 7 (Prerequisites)
-Plan: 0 of ? in current phase
-Status: Ready to plan
-Last activity: 2026-03-20 — Roadmap created; ready to begin Phase 1 planning
-
-Progress: [░░░░░░░░░░] 0%
+Phase: 01 (prerequisites) — EXECUTING
+Plan: 1 of 1
 
 ## Performance Metrics
 
@@ -52,6 +46,7 @@ Progress: [░░░░░░░░░░] 0%
 - Trend: -
 
 *Updated after each plan completion*
+| Phase 01-prerequisites P01 | 2 | 2 tasks | 2 files |
 
 ## Accumulated Context
 
@@ -64,6 +59,10 @@ Recent decisions affecting current work:
 - [Init]: Iterative deploy-and-fix approach — infrastructure fixes emerge during deployment
 - [Init]: Newbie rule — fix docs/tools first, then re-execute using only documented instructions
 - [Init]: DOC-01, DOC-02, DOC-03, INFRA-01, INFRA-02 are cross-cutting; consolidated in Phase 7
+- [Phase 01-prerequisites]: 3-variable .env.example only — service credentials hardcoded in compose files (POC design)
+- [Phase 01-prerequisites]: /etc/hosts kept as manual copy-paste block — automation deferred to v2 DX-01
+- [Phase 01-prerequisites]: Registry skip path given equal visual weight — external users can proceed without Linagora credentials
+- [Phase 01-prerequisites]: vm.max_map_count documented in prerequisites to prevent silent TMail failure
 
 ### Pending Todos
 
@@ -77,6 +76,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-03-20T13:22:28.484Z
-Stopped at: Phase 1 context gathered
-Resume file: .planning/phases/01-prerequisites/01-CONTEXT.md
+Last session: 2026-03-20T13:47:11.124Z
+Stopped at: Completed 01-prerequisites-01-PLAN.md
+Resume file: None

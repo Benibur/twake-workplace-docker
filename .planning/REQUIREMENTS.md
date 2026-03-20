@@ -9,10 +9,10 @@ Requirements for the audit. Phases map to README deployment steps. Infrastructur
 
 ### Prerequisites
 
-- [ ] **PREREQ-01**: README documents system requirements (Docker version, RAM 16GB+, disk space, vm.max_map_count)
-- [ ] **PREREQ-02**: A working `.env.example` is provided with all required variables documented and sensible defaults
-- [ ] **PREREQ-03**: An automated script or clear copy-paste block configures all `/etc/hosts` entries
-- [ ] **PREREQ-04**: Docker registry access requirements are documented (how to login, or public alternatives)
+- [x] **PREREQ-01**: README documents system requirements (Docker version, RAM 16GB+, disk space, vm.max_map_count)
+- [x] **PREREQ-02**: A working `.env.example` is provided with all required variables documented and sensible defaults
+- [x] **PREREQ-03**: An automated script or clear copy-paste block configures all `/etc/hosts` entries
+- [x] **PREREQ-04**: Docker registry access requirements are documented (how to login, or public alternatives)
 
 ### SSL & Certificates
 
@@ -68,10 +68,10 @@ Deferred to future work. Tracked but not in current scope.
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| PREREQ-01 | Phase 1 — Prerequisites | Pending |
-| PREREQ-02 | Phase 1 — Prerequisites | Pending |
-| PREREQ-03 | Phase 1 — Prerequisites | Pending |
-| PREREQ-04 | Phase 1 — Prerequisites | Pending |
+| PREREQ-01 | Phase 1 — Prerequisites | Complete |
+| PREREQ-02 | Phase 1 — Prerequisites | Complete |
+| PREREQ-03 | Phase 1 — Prerequisites | Complete |
+| PREREQ-04 | Phase 1 — Prerequisites | Complete |
 | SSL-01 | Phase 2 — SSL & Network Foundation | Pending |
 | SSL-02 | Phase 2 — SSL & Network Foundation | Pending |
 | DEPLOY-01 | Phase 3 — Database Layer | Pending |
