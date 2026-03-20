@@ -37,15 +37,17 @@ Plans:
 - [ ] 01-01-PLAN.md — Create .env.example and rewrite README prerequisites section
 
 ### Phase 2: SSL & Network Foundation
-**Goal**: SSL certificates are generated and the CA is trusted in the OS and browser before any service starts
+**Goal**: SSL certificates are documented and the CA is trusted in the browser before any service starts; Docker network creation is documented with expected behavior
 **Depends on**: Phase 1
 **Requirements**: SSL-01, SSL-02
 **Success Criteria** (what must be TRUE):
-  1. README has `generate-cert.sh` as an explicit numbered step before any service startup step
-  2. README has CA trust instructions (OS and browser) that appear before any `docker compose up` step
+  1. README documents that `compose-wrapper.sh` auto-generates certs if missing (no manual `generate-cert.sh` step per user decision)
+  2. README has browser-only CA trust instructions (Chrome + Firefox on Linux) that appear before any `docker compose up` step
   3. Running `openssl verify -CAfile <ca-cert> <service-cert>` returns OK after the documented certificate step
-  4. The idempotent Docker network creation command is documented and does not fail on a second run
-**Plans**: TBD
+  4. The Docker network creation command is documented and the "already exists" error is explained as normal behavior
+**Plans:** 1 plan
+Plans:
+- [ ] 02-01-PLAN.md — Add SSL/CA trust section and network error documentation to README
 
 ### Phase 3: Database Layer
 **Goal**: The twake_db service group starts successfully and all databases are verified healthy following only README instructions
@@ -113,7 +115,7 @@ Phases execute sequentially in numeric order: 1 -> 2 -> 3 -> 4 -> 5 -> 6 -> 7
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. Prerequisites | 1/1 | Complete   | 2026-03-20 |
-| 2. SSL & Network Foundation | 0/? | Not started | - |
+| 2. SSL & Network Foundation | 0/1 | Not started | - |
 | 3. Database Layer | 0/? | Not started | - |
 | 4. Auth & Proxy Layer | 0/? | Not started | - |
 | 5. Core Applications | 0/? | Not started | - |
