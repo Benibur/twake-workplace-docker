@@ -109,14 +109,7 @@ services:
       #- "27017:27017"
     command: [ "mongod", "--bind_ip", "0.0.0.0" ]
     healthcheck:
-      test:
-        [
-          "CMD",
-          "mongosh",
-          "--quiet",
-          "--eval",
-          "'quit(db.runCommand({ ping: 1 }).ok ? 0 : 2)'",
-        ]
+      test: ["CMD", "mongosh", "--quiet", "--eval", "quit(db.runCommand({ ping: 1 }).ok ? 0 : 2)"]
       start_period: 40s
       interval: 10s
       timeout: 10s
@@ -140,6 +133,7 @@ services:
       interval: 3s
       timeout: 30s
       retries: 3
+      start_period: 15s
     environment:
       RABBITMQ_DEFAULT_USER: guest
       RABBITMQ_DEFAULT_PASS: guest
