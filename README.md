@@ -206,6 +206,75 @@ sudo docker info > /dev/null  # no error
 ping -c1 auth.twake.local     # 127.0.0.1
 ```
 
+## SSL Certificates & CA Trust
+
+Twake uses a self-signed Certificate Authority (CA) to issue SSL certificates for all `*.twake.local` services. The repository ships with pre-generated certificates in `twake_auth/traefik/ssl/`. When `twake_auth` starts for the first time, `compose-wrapper.sh` checks for missing certs and runs `generate-cert.sh` automatically — no manual step is needed.
+
+Because the CA is self-signed, browsers will reject HTTPS connections unless you explicitly trust the CA **before** starting services. If you skip this step, you will encounter `NET::ERR_CERT_AUTHORITY_INVALID` errors and embedded iframes (Mail, LinShare, Chat) inside Cozy will be silently blocked.
+
+### About the Certificates
+
+- Cert files live in `twake_auth/traefik/ssl/`
+- The root CA (`root-ca.pem`) signs a wildcard server certificate covering `*.twake.local`
+- On first `twake_auth` startup, `compose-wrapper.sh` checks for missing cert files and runs `generate-cert.sh` automatically — no manual step needed
+- If certs were regenerated, `compose-wrapper.sh` also restarts the reverse-proxy automatically to pick up the new certs
+
+### Certificate Options
+
+Choose one of the following before proceeding to the browser trust step:
+
+**Option A: Use the pre-existing certificates**
+
+The repository ships with valid certificates (signed March 2026, valid until June 2028). No action needed. Proceed to [Trust the CA in Your Browser](#trust-the-ca-in-your-browser) below.
+
+**Option B: Regenerate certificates**
+
+If you want fresh certificates, delete the existing ones. They will be regenerated automatically when `twake_auth` starts:
+
+```bash
+rm twake_auth/traefik/ssl/*.pem \
+   twake_auth/traefik/ssl/*.key \
+   twake_auth/traefik/ssl/*.crt \
+   twake_auth/traefik/ssl/*.csr
+```
+
+After regeneration, you must redo the browser trust step below with the newly generated `root-ca.pem`.
+
+### Trust the CA in Your Browser
+
+Import `twake_auth/traefik/ssl/root-ca.pem` into your browser's certificate store. Do this now, before starting any services.
+
+#### Chrome on Linux
+
+```
+Settings > Privacy and security > Security > Manage certificates
+> Authorities tab > Import > select twake_auth/traefik/ssl/root-ca.pem
+> Check "Trust this certificate for identifying websites" > OK
+Restart Chrome.
+```
+
+If the Manage certificates option is not visible, navigate directly to `chrome://settings/certificates`.
+
+#### Firefox on Linux
+
+```
+Settings > Privacy & Security > (scroll to Security section)
+> View Certificates > Authorities tab > Import
+> select twake_auth/traefik/ssl/root-ca.pem
+> Check "Trust this CA to identify websites" > OK
+```
+
+### Verify Certificate Chain
+
+After trusting the CA, confirm that the server certificate is properly signed by the root CA:
+
+```bash
+openssl verify -CAfile twake_auth/traefik/ssl/root-ca.pem twake_auth/traefik/ssl/twake-server.pem
+# Expected output: twake_auth/traefik/ssl/twake-server.pem: OK
+```
+
+This step works whether you used Option A or Option B. If you used Option B, run this after `twake_auth` has started (so the new certs have been generated).
+
 ## Deployment Instructions
 
 ### 1. Create the Network
@@ -215,6 +284,14 @@ Before starting any services, create the shared network:
 ```bash
 docker network create twake-network --subnet=172.27.0.0/16
 ```
+
+On first run, this outputs a long hex network ID (success). On subsequent runs, you will see:
+
+```
+Error response from daemon: network with name twake-network already exists
+```
+
+This error is normal and expected — it means the network was already created on a previous run. No action needed.
 
 ### 2. Start Services
 
@@ -334,20 +411,9 @@ docker ps
 
 Once everything is running:
 
-### Browser self-signed certificate
+### Browser Certificate
 
-This POC uses a self-signed Certificate Authority (CA).
-
-When Cozy Stack integrates external applications (Mail,LinShare, etc.), they are loaded inside **iframes**.  
-If the CA is **not trusted by the browser**, browsers will block or partially break these iframes due to TLS and security restrictions.
-
-To avoid iframe loading issues, mixed-content warnings, and blocked resources, you **must trust the CA certificate** used by the reverse-proxy (Traefik).
-
-#### What to do
-
-Add the self-signed certificate to your system & browser:
-
-[twake_auth/traefik/ssl/root-ca.pem](twake_auth/traefik/ssl/root-ca.pem)
+See [SSL Certificates & CA Trust](#ssl-certificates--ca-trust) above for browser certificate setup.
 
 To access cozy stack instances, use the following credentials:
 
