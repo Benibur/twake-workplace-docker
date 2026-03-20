@@ -12,14 +12,13 @@ A newcomer must be able to deploy the entire Twake Workplace stack by following 
 
 ### Validated
 
-(None yet — ship to validate)
+- Provide a working `.env.example` or document all required environment variables — Validated in Phase 1: Prerequisites
+- Automate `/etc/hosts` configuration (script or clear instructions) — Validated in Phase 1: Prerequisites (grouped copy-paste block)
 
 ### Active
 
 - [ ] Deploy the full stack end-to-end on a local machine
 - [ ] Identify and document every blocker encountered during deployment
-- [ ] Provide a working `.env.example` or document all required environment variables
-- [ ] Automate `/etc/hosts` configuration (script or clear instructions)
 - [ ] Ensure no port conflicts with common local services
 - [ ] Clarify the SSL certificate setup (generation, location, trust)
 - [ ] Fix the root `docker-compose.yaml` to include all 9 services
@@ -49,6 +48,7 @@ A newcomer must be able to deploy the entire Twake Workplace stack by following 
 ## Constraints
 
 - **Approach**: Iterative — deploy step by step, fix issues as encountered, validate each fix immediately
+- **Newbie Rule (CRITICAL)**: During deployment, execute ONLY actions that a newcomer would find in the README or in output from documented commands. No undocumented shortcuts, no "I know how to fix this" initiatives. When a blocker is found: (1) fix the tools/scripts/config first, (2) update the README, (3) then re-execute using only the documented instructions. This ensures every improvement is validated from the user's perspective.
 - **Environment**: Local Linux PC (Ubuntu/Debian-based)
 - **Scope**: Infrastructure, configuration, and documentation only — no application code changes
 - **Registry**: Some images may require Linagora registry access — document workarounds if unavailable
@@ -59,6 +59,8 @@ A newcomer must be able to deploy the entire Twake Workplace stack by following 
 |----------|-----------|---------|
 | Iterative deploy-and-fix over batch-improve-then-test | Discover real blockers by hitting them; each fix validated immediately | -- Pending |
 | Fix docs and docker-compose in the same branch | Changes are tightly coupled — a doc fix often requires a config fix | -- Pending |
+| Phases map to README deployment steps | Number of phases determined by the actual README structure, not predetermined | -- Pending |
+| Strict newbie simulation | Never take undocumented actions — fix docs/tools first, then follow them | -- Pending |
 
 ---
-*Last updated: 2026-03-20 after initialization*
+*Last updated: 2026-03-20 after Phase 1 completion*
