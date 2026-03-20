@@ -34,7 +34,7 @@ Decimal phases appear between their surrounding integers in numeric order.
   5. A newcomer following the README can confirm every prerequisite is satisfied before running any `docker compose` command
 **Plans:** 1/1 plans complete
 Plans:
-- [ ] 01-01-PLAN.md — Create .env.example and rewrite README prerequisites section
+- [x] 01-01-PLAN.md — Create .env.example and rewrite README prerequisites section
 
 ### Phase 2: SSL & Network Foundation
 **Goal**: SSL certificates are documented and the CA is trusted in the browser before any service starts; Docker network creation is documented with expected behavior
@@ -47,7 +47,7 @@ Plans:
   4. The Docker network creation command is documented and the "already exists" error is explained as normal behavior
 **Plans:** 1/1 plans complete
 Plans:
-- [ ] 02-01-PLAN.md — Add SSL/CA trust section and network error documentation to README
+- [x] 02-01-PLAN.md — Add SSL/CA trust section and network error documentation to README
 
 ### Phase 3: Database Layer
 **Goal**: The twake_db service group starts successfully and all databases are verified healthy following only README instructions
@@ -57,7 +57,9 @@ Plans:
   1. `./wrapper.sh up -d twake_db` (or the documented equivalent) starts without error
   2. `docker compose ps` shows all twake_db containers as healthy (not just running)
   3. Any blocker encountered during this step is fixed in the script or config and documented in the README before re-execution
-**Plans**: TBD
+**Plans:** 1 plan
+Plans:
+- [ ] 03-01-PLAN.md — Fix known blockers (MongoDB healthcheck, RabbitMQ start_period, Cassandra timeout), deploy twake_db, verify 8 services healthy, update README Step 1
 
 ### Phase 4: Auth & Proxy Layer
 **Goal**: twake_auth starts, Traefik is proxying requests, and LemonLDAP SSO becomes healthy following only README instructions
@@ -116,7 +118,7 @@ Phases execute sequentially in numeric order: 1 -> 2 -> 3 -> 4 -> 5 -> 6 -> 7
 |-------|----------------|--------|-----------|
 | 1. Prerequisites | 1/1 | Complete   | 2026-03-20 |
 | 2. SSL & Network Foundation | 1/1 | Complete   | 2026-03-20 |
-| 3. Database Layer | 0/? | Not started | - |
+| 3. Database Layer | 0/1 | Planning complete | - |
 | 4. Auth & Proxy Layer | 0/? | Not started | - |
 | 5. Core Applications | 0/? | Not started | - |
 | 6. Remaining Applications | 0/? | Not started | - |
