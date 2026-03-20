@@ -14,6 +14,7 @@ A newcomer must be able to deploy the entire Twake Workplace stack by following 
 
 - Provide a working `.env.example` or document all required environment variables — Validated in Phase 1: Prerequisites
 - Automate `/etc/hosts` configuration (script or clear instructions) — Validated in Phase 1: Prerequisites (grouped copy-paste block)
+- Clarify the SSL certificate setup (generation, location, trust) — Validated in Phase 2: SSL & Network Foundation
 
 ### Active
 
@@ -63,4 +64,4 @@ A newcomer must be able to deploy the entire Twake Workplace stack by following 
 | Strict newbie simulation | Never take undocumented actions — fix docs/tools first, then follow them | -- Pending |
 
 ---
-*Last updated: 2026-03-20 after Phase 1 completion*
+*Last updated: 2026-03-20 after Phase 2 completion*
