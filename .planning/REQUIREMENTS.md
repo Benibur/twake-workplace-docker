@@ -68,27 +68,27 @@ Deferred to future work. Tracked but not in current scope.
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| PREREQ-01 | Phase 1 | Pending |
-| PREREQ-02 | Phase 1 | Pending |
-| PREREQ-03 | Phase 1 | Pending |
-| PREREQ-04 | Phase 1 | Pending |
-| SSL-01 | Phase 2 | Pending |
-| SSL-02 | Phase 2 | Pending |
-| DOC-01 | All phases | Pending |
-| DOC-02 | All phases | Pending |
-| DOC-03 | All phases | Pending |
-| DEPLOY-01 | Phase 3 | Pending |
-| DEPLOY-02 | Phase 4 | Pending |
-| DEPLOY-03 | Phase 5 | Pending |
-| DEPLOY-04 | Phase 6 | Pending |
-| DEPLOY-05 | Phase 7 | Pending |
-| DEPLOY-06 | Phase 8 | Pending |
-| DEPLOY-07 | Phase 9 | Pending |
-| DEPLOY-08 | Phase 10 | Pending |
-| DEPLOY-09 | Phase 11 | Pending |
-| DEPLOY-10 | Phase 12 | Pending |
-| INFRA-01 | All phases | Pending |
-| INFRA-02 | All phases | Pending |
+| PREREQ-01 | Phase 1 — Prerequisites | Pending |
+| PREREQ-02 | Phase 1 — Prerequisites | Pending |
+| PREREQ-03 | Phase 1 — Prerequisites | Pending |
+| PREREQ-04 | Phase 1 — Prerequisites | Pending |
+| SSL-01 | Phase 2 — SSL & Network Foundation | Pending |
+| SSL-02 | Phase 2 — SSL & Network Foundation | Pending |
+| DEPLOY-01 | Phase 3 — Database Layer | Pending |
+| DEPLOY-02 | Phase 4 — Auth & Proxy Layer | Pending |
+| DEPLOY-03 | Phase 5 — Core Applications | Pending |
+| DEPLOY-04 | Phase 5 — Core Applications | Pending |
+| DEPLOY-05 | Phase 5 — Core Applications | Pending |
+| DEPLOY-06 | Phase 5 — Core Applications | Pending |
+| DEPLOY-07 | Phase 6 — Remaining Applications | Pending |
+| DEPLOY-08 | Phase 6 — Remaining Applications | Pending |
+| DEPLOY-09 | Phase 6 — Remaining Applications | Pending |
+| DEPLOY-10 | Phase 6 — Remaining Applications | Pending |
+| DOC-01 | Phase 7 — Documentation & Validation Consolidation | Pending |
+| DOC-02 | Phase 7 — Documentation & Validation Consolidation | Pending |
+| DOC-03 | Phase 7 — Documentation & Validation Consolidation | Pending |
+| INFRA-01 | Phase 7 — Documentation & Validation Consolidation | Pending |
+| INFRA-02 | Phase 7 — Documentation & Validation Consolidation | Pending |
 
 **Coverage:**
 - v1 requirements: 18 total
@@ -97,4 +97,4 @@ Deferred to future work. Tracked but not in current scope.
 
 ---
 *Requirements defined: 2026-03-20*
-*Last updated: 2026-03-20 after initial definition*
+*Last updated: 2026-03-20 after roadmap creation*
