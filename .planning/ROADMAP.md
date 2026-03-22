@@ -15,7 +15,7 @@ Decimal phases appear between their surrounding integers in numeric order.
 - [x] **Phase 1: Prerequisites** - System requirements, `.env`, `/etc/hosts`, and registry access documented and working (completed 2026-03-20)
 - [x] **Phase 2: SSL & Network Foundation** - Certificate generation and CA trust established before any service starts (completed 2026-03-20)
 - [x] **Phase 3: Database Layer** - twake_db starts cleanly and is verified healthy (completed 2026-03-22)
-- [ ] **Phase 4: Auth & Proxy Layer** - twake_auth starts, LemonLDAP becomes healthy, SSL certs distributed
+- [x] **Phase 4: Auth & Proxy Layer** - twake_auth starts, LemonLDAP becomes healthy, SSL certs distributed (completed 2026-03-22)
 - [ ] **Phase 5: Core Applications** - Meet, LinShare, OnlyOffice, and Calendar each start and are accessible
 - [ ] **Phase 6: Remaining Applications** - TMail, Cozy Stack, and Chat start and are accessible; full stack runs together
 - [ ] **Phase 7: Documentation & Validation Consolidation** - README is self-sufficient, troubleshooting section complete, every fix validated end-to-end
@@ -71,7 +71,7 @@ Plans:
   3. LemonLDAP auth portal is reachable and responds to a login attempt
   4. `docker compose ps` shows all twake_auth containers as healthy after the documented wait period
   5. Any blocker encountered is fixed and documented before re-execution
-**Plans:** 1 plan
+**Plans:** 1/1 plans complete
 Plans:
 - [ ] 04-01-PLAN.md — Resolve port 80 conflict, deploy twake_auth, verify 3 URLs + login, update README Step 2
 
@@ -121,7 +121,7 @@ Phases execute sequentially in numeric order: 1 -> 2 -> 3 -> 4 -> 5 -> 6 -> 7
 | 1. Prerequisites | 1/1 | Complete   | 2026-03-20 |
 | 2. SSL & Network Foundation | 1/1 | Complete   | 2026-03-20 |
 | 3. Database Layer | 1/1 | Complete   | 2026-03-22 |
-| 4. Auth & Proxy Layer | 0/1 | Not started | - |
+| 4. Auth & Proxy Layer | 1/1 | Complete   | 2026-03-22 |
 | 5. Core Applications | 0/? | Not started | - |
 | 6. Remaining Applications | 0/? | Not started | - |
 | 7. Documentation & Validation Consolidation | 0/? | Not started | - |
