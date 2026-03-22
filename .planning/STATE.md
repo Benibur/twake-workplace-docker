@@ -3,13 +3,13 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: unknown
-stopped_at: Completed 05-01-PLAN.md
-last_updated: "2026-03-22T22:31:23.028Z"
+stopped_at: "Checkpoint Task 3 of 05-02-PLAN.md (human-verify: all 3 core apps in browser)"
+last_updated: "2026-03-22T22:40:01.618Z"
 progress:
   total_phases: 7
-  completed_phases: 4
+  completed_phases: 5
   total_plans: 6
-  completed_plans: 5
+  completed_plans: 6
 ---
 
 # Project State
@@ -53,6 +53,8 @@ Plan: 2 of 2
 | Phase 03-database-layer P01 | 45min | 3 tasks | 3 files |
 | Phase 04-auth-proxy-layer P01 | ~407min | 3 tasks (incl. human-verify) | 2 files |
 | Phase 05-core-applications P01 | 8min | 2 tasks | 2 files |
+| Phase 05-core-applications P02 | 525606min | 2 tasks | 1 files |
+| Phase 05-core-applications P02 | 12min | 2 tasks | 1 files |
 
 ## Accumulated Context
 
@@ -73,6 +75,8 @@ Recent decisions affecting current work:
 - [Phase 03-database-layer]: wrapper.sh max_attempts doubled to 80 (240s) for Cassandra's 120s start_period; MongoDB healthcheck outer-quote bug fixed; RabbitMQ start_period 15s added to survive entrypoint restart dance; README Step 1 minimal update (command + verification + wait time)
 - [Phase 04-auth-proxy-layer]: users.ldif populated with correct LDAP base DNs (was template placeholders); README Step 2 corrected to wrapper.sh pattern with port conflict docs (Options A/B equal weight), CA trust reminder, 3 verification URLs, login test, and warning that user1-home redirect is expected (Cozy Stack not yet started); /etc/hosts block missing user1-3 home entries deferred to Phase 7
 - [Phase 05-core-applications]: OnlyOffice compose-wrapper.sh is minimal pass-through (no envsubst templates); README Steps 3-6 rewritten to START_ORDER with LinShare optional skip path
+- [Phase 05-core-applications]: LIVEKIT_API_URL fixed from localhost:7880 to livekit:7880 (Docker service DNS) — localhost in container context refers to the container itself
+- [Phase 05-core-applications]: compose-wrapper.sh uses sudo; executor bypasses it with direct docker compose (user in docker group) — identical deployment outcome
 
 ### Pending Todos
 
@@ -86,6 +90,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-03-22T22:31:23.026Z
-Stopped at: Completed 05-01-PLAN.md
+Last session: 2026-03-22T22:40:01.616Z
+Stopped at: Checkpoint Task 3 of 05-02-PLAN.md (human-verify: all 3 core apps in browser)
 Resume file: None

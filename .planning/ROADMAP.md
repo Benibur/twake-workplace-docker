@@ -16,7 +16,7 @@ Decimal phases appear between their surrounding integers in numeric order.
 - [x] **Phase 2: SSL & Network Foundation** - Certificate generation and CA trust established before any service starts (completed 2026-03-20)
 - [x] **Phase 3: Database Layer** - twake_db starts cleanly and is verified healthy (completed 2026-03-22)
 - [x] **Phase 4: Auth & Proxy Layer** - twake_auth starts, LemonLDAP becomes healthy, SSL certs distributed (completed 2026-03-22)
-- [ ] **Phase 5: Core Applications** - Meet, LinShare, OnlyOffice, and Calendar each start and are accessible
+- [x] **Phase 5: Core Applications** - Meet, LinShare, OnlyOffice, and Calendar each start and are accessible (completed 2026-03-22)
 - [ ] **Phase 6: Remaining Applications** - TMail, Cozy Stack, and Chat start and are accessible; full stack runs together
 - [ ] **Phase 7: Documentation & Validation Consolidation** - README is self-sufficient, troubleshooting section complete, every fix validated end-to-end
 
@@ -85,7 +85,7 @@ Plans:
   3. onlyoffice_app starts and OnlyOffice responds at its documented URL
   4. calendar_app starts and the Calendar UI is reachable at its documented URL
   5. Each application's deployment step has a verification URL in the README
-**Plans:** 1/2 plans executed
+**Plans:** 2/2 plans complete
 Plans:
 - [ ] 05-01-PLAN.md — Create OnlyOffice compose-wrapper.sh, deploy OnlyOffice, rewrite README Steps 3-6 with correct order and LinShare skip
 - [ ] 05-02-PLAN.md — Deploy Meet and Calendar, verify all 3 core apps accessible in browser
@@ -125,6 +125,6 @@ Phases execute sequentially in numeric order: 1 -> 2 -> 3 -> 4 -> 5 -> 6 -> 7
 | 2. SSL & Network Foundation | 1/1 | Complete   | 2026-03-20 |
 | 3. Database Layer | 1/1 | Complete   | 2026-03-22 |
 | 4. Auth & Proxy Layer | 1/1 | Complete   | 2026-03-22 |
-| 5. Core Applications | 1/2 | In Progress|  |
+| 5. Core Applications | 2/2 | Complete   | 2026-03-22 |
 | 6. Remaining Applications | 0/? | Not started | - |
 | 7. Documentation & Validation Consolidation | 0/? | Not started | - |
