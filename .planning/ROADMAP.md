@@ -71,7 +71,9 @@ Plans:
   3. LemonLDAP auth portal is reachable and responds to a login attempt
   4. `docker compose ps` shows all twake_auth containers as healthy after the documented wait period
   5. Any blocker encountered is fixed and documented before re-execution
-**Plans**: TBD
+**Plans:** 1 plan
+Plans:
+- [ ] 04-01-PLAN.md — Resolve port 80 conflict, deploy twake_auth, verify 3 URLs + login, update README Step 2
 
 ### Phase 5: Core Applications
 **Goal**: Meet, LinShare, OnlyOffice, and Calendar each start and serve their UI following only README instructions
@@ -119,7 +121,7 @@ Phases execute sequentially in numeric order: 1 -> 2 -> 3 -> 4 -> 5 -> 6 -> 7
 | 1. Prerequisites | 1/1 | Complete   | 2026-03-20 |
 | 2. SSL & Network Foundation | 1/1 | Complete   | 2026-03-20 |
 | 3. Database Layer | 1/1 | Complete   | 2026-03-22 |
-| 4. Auth & Proxy Layer | 0/? | Not started | - |
+| 4. Auth & Proxy Layer | 0/1 | Not started | - |
 | 5. Core Applications | 0/? | Not started | - |
 | 6. Remaining Applications | 0/? | Not started | - |
 | 7. Documentation & Validation Consolidation | 0/? | Not started | - |
