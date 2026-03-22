@@ -76,7 +76,7 @@ Plans:
 - [ ] 04-01-PLAN.md — Resolve port 80 conflict, deploy twake_auth, verify 3 URLs + login, update README Step 2
 
 ### Phase 5: Core Applications
-**Goal**: Meet, LinShare, OnlyOffice, and Calendar each start and serve their UI following only README instructions
+**Goal**: OnlyOffice, Meet, and Calendar each start and serve their UI following only README instructions; LinShare skip path is documented for users without registry access
 **Depends on**: Phase 4
 **Requirements**: DEPLOY-03, DEPLOY-04, DEPLOY-05, DEPLOY-06
 **Success Criteria** (what must be TRUE):
@@ -85,7 +85,10 @@ Plans:
   3. onlyoffice_app starts and OnlyOffice responds at its documented URL
   4. calendar_app starts and the Calendar UI is reachable at its documented URL
   5. Each application's deployment step has a verification URL in the README
-**Plans**: TBD
+**Plans:** 2 plans
+Plans:
+- [ ] 05-01-PLAN.md — Create OnlyOffice compose-wrapper.sh, deploy OnlyOffice, rewrite README Steps 3-6 with correct order and LinShare skip
+- [ ] 05-02-PLAN.md — Deploy Meet and Calendar, verify all 3 core apps accessible in browser
 
 ### Phase 6: Remaining Applications
 **Goal**: TMail, Cozy Stack, and Chat start and are accessible; the full stack runs together without port conflicts or resource exhaustion
@@ -122,6 +125,6 @@ Phases execute sequentially in numeric order: 1 -> 2 -> 3 -> 4 -> 5 -> 6 -> 7
 | 2. SSL & Network Foundation | 1/1 | Complete   | 2026-03-20 |
 | 3. Database Layer | 1/1 | Complete   | 2026-03-22 |
 | 4. Auth & Proxy Layer | 1/1 | Complete   | 2026-03-22 |
-| 5. Core Applications | 0/? | Not started | - |
+| 5. Core Applications | 0/2 | Not started | - |
 | 6. Remaining Applications | 0/? | Not started | - |
 | 7. Documentation & Validation Consolidation | 0/? | Not started | - |
