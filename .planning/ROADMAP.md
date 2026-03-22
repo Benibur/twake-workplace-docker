@@ -14,7 +14,7 @@ Decimal phases appear between their surrounding integers in numeric order.
 
 - [x] **Phase 1: Prerequisites** - System requirements, `.env`, `/etc/hosts`, and registry access documented and working (completed 2026-03-20)
 - [x] **Phase 2: SSL & Network Foundation** - Certificate generation and CA trust established before any service starts (completed 2026-03-20)
-- [ ] **Phase 3: Database Layer** - twake_db starts cleanly and is verified healthy
+- [x] **Phase 3: Database Layer** - twake_db starts cleanly and is verified healthy (completed 2026-03-22)
 - [ ] **Phase 4: Auth & Proxy Layer** - twake_auth starts, LemonLDAP becomes healthy, SSL certs distributed
 - [ ] **Phase 5: Core Applications** - Meet, LinShare, OnlyOffice, and Calendar each start and are accessible
 - [ ] **Phase 6: Remaining Applications** - TMail, Cozy Stack, and Chat start and are accessible; full stack runs together
@@ -57,7 +57,7 @@ Plans:
   1. `./wrapper.sh up -d twake_db` (or the documented equivalent) starts without error
   2. `docker compose ps` shows all twake_db containers as healthy (not just running)
   3. Any blocker encountered during this step is fixed in the script or config and documented in the README before re-execution
-**Plans:** 1 plan
+**Plans:** 1/1 plans complete
 Plans:
 - [ ] 03-01-PLAN.md — Fix known blockers (MongoDB healthcheck, RabbitMQ start_period, Cassandra timeout), deploy twake_db, verify 8 services healthy, update README Step 1
 
@@ -118,7 +118,7 @@ Phases execute sequentially in numeric order: 1 -> 2 -> 3 -> 4 -> 5 -> 6 -> 7
 |-------|----------------|--------|-----------|
 | 1. Prerequisites | 1/1 | Complete   | 2026-03-20 |
 | 2. SSL & Network Foundation | 1/1 | Complete   | 2026-03-20 |
-| 3. Database Layer | 0/1 | Planning complete | - |
+| 3. Database Layer | 1/1 | Complete   | 2026-03-22 |
 | 4. Auth & Proxy Layer | 0/? | Not started | - |
 | 5. Core Applications | 0/? | Not started | - |
 | 6. Remaining Applications | 0/? | Not started | - |

@@ -2,14 +2,14 @@
 gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
-status: unknown
-stopped_at: Phase 3 context gathered
-last_updated: "2026-03-20T18:33:56.844Z"
+status: in-progress
+stopped_at: Completed 03-01-PLAN.md
+last_updated: "2026-03-22T14:31:46Z"
 progress:
   total_phases: 7
-  completed_phases: 2
-  total_plans: 2
-  completed_plans: 2
+  completed_phases: 3
+  total_plans: 4
+  completed_plans: 3
 ---
 
 # Project State
@@ -19,35 +19,38 @@ progress:
 See: .planning/PROJECT.md (updated 2026-03-20)
 
 **Core value:** A newcomer must be able to deploy the entire Twake Workplace stack by following the README alone, without prior knowledge of the codebase or its internals.
-**Current focus:** Phase 02 — ssl-network-foundation
+**Current focus:** Phase 04 — next phase
 
 ## Current Position
 
-Phase: 02 (ssl-network-foundation) — EXECUTING
-Plan: 1 of 1
+Phase: 03 (database-layer) — COMPLETE
+Plan: 1 of 1 (all complete)
 
 ## Performance Metrics
 
 **Velocity:**
 
-- Total plans completed: 0
-- Average duration: -
-- Total execution time: 0 hours
+- Total plans completed: 3
+- Average duration: ~30min
+- Total execution time: ~1.5 hours
 
 **By Phase:**
 
 | Phase | Plans | Total | Avg/Plan |
 |-------|-------|-------|----------|
-| - | - | - | - |
+| 01-prerequisites | 1 | ~15min | ~15min |
+| 02-ssl-network-foundation | 1 | ~2min | ~2min |
+| 03-database-layer | 1 | ~45min | ~45min |
 
 **Recent Trend:**
 
-- Last 5 plans: -
-- Trend: -
+- Last 5 plans: 03-01 (45min), 02-01 (2min), 01-01 (15min)
+- Trend: increasing (database layer more complex than prerequisites)
 
 *Updated after each plan completion*
 | Phase 01-prerequisites P01 | 2 | 2 tasks | 2 files |
 | Phase 02-ssl-network-foundation P01 | 2min | 2 tasks | 1 files |
+| Phase 03-database-layer P01 | 45min | 3 tasks | 3 files |
 
 ## Accumulated Context
 
@@ -65,6 +68,7 @@ Recent decisions affecting current work:
 - [Phase 01-prerequisites]: Registry skip path given equal visual weight — external users can proceed without Linagora credentials
 - [Phase 01-prerequisites]: vm.max_map_count documented in prerequisites to prevent silent TMail failure
 - [Phase 02-ssl-network-foundation]: Browser-only CA trust (no update-ca-certificates); auto-generation via compose-wrapper.sh only; Option A/B equal weight; docker network error explained not suppressed
+- [Phase 03-database-layer]: wrapper.sh max_attempts doubled to 80 (240s) for Cassandra's 120s start_period; MongoDB healthcheck outer-quote bug fixed; RabbitMQ start_period 15s added to survive entrypoint restart dance; README Step 1 minimal update (command + verification + wait time)
 
 ### Pending Todos
 
@@ -73,11 +77,11 @@ None yet.
 ### Blockers/Concerns
 
 - LinShare registry access (docker-registry.linagora.com:5000) requires Linagora credentials — Phase 5 must document a skip path for external users
-- Health check timing values for Cassandra, CouchDB, OpenSearch need empirical validation during Phase 3/6
+- Cassandra timing validated in Phase 3: max_attempts=80 works; CouchDB, OpenSearch still need Phase 6 validation
 - `wrapper.sh` silently omits `linshare_app` from START_ORDER — known bug to fix in Phase 6
 
 ## Session Continuity
 
-Last session: 2026-03-20T18:33:56.843Z
-Stopped at: Phase 3 context gathered
-Resume file: .planning/phases/03-database-layer/03-CONTEXT.md
+Last session: 2026-03-22T14:31:46Z
+Stopped at: Completed 03-01-PLAN.md (database layer healthy, SUMMARY created)
+Resume file: .planning/phases/03-database-layer/03-01-SUMMARY.md

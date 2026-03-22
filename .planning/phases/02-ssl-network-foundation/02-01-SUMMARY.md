@@ -74,7 +74,7 @@ Each task was committed atomically:
 1. **Task 1: Add SSL Certificates and CA Trust section to README** - `e5cd684` (feat)
    - Note: Task 2 (Docker network error explanation) was included in this same commit because both changes were part of a single cohesive README restructuring. The network explanation was added as part of the Deployment Instructions block that was repositioned. See Deviations below.
 
-**Plan metadata:** (to be added after final commit)
+**Plan metadata:** `0b4a015` (docs: complete plan)
 
 ## Files Created/Modified
 
