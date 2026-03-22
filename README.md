@@ -397,37 +397,73 @@ If containers show `unhealthy` after 5 minutes, check logs:
 sudo docker logs <container_name> --tail 30
 ```
 
-#### Step 3: Start Meet Application
+#### Step 3: Start OnlyOffice Application
 
 ```bash
-cd meet_app
-./compose-wrapper.sh up -d
-cd ..
+./wrapper.sh up -d onlyoffice_app
 ```
 
-#### Step 4: Start LinShare Application
+This starts OnlyOffice Document Server and a configuration patcher. The patcher runs once to apply security settings, then exits. **Expected wait: 2-5 minutes** (Document Server has a 60-second startup grace period, plus the patcher runs after it is ready).
+
+Verify containers:
 
 ```bash
-cd linshare_app
-./compose-wrapper.sh up -d
-cd ..
+docker compose -f onlyoffice_app/docker-compose.yml ps
 ```
 
-#### Step 5: Start OnlyOffice Application
+Expected: `onlyoffice-documentserver` shows `healthy`, `patcher-onlyoffice` shows `Exited (0)`.
+
+**Verification URL:** Open `https://onlyoffice.twake.local` in your browser — you should see the OnlyOffice welcome page.
+
+#### Step 4: Start Meet Application
 
 ```bash
-cd onlyoffice_app
-docker compose --env-file ../.env  up -d
-cd ..
+./wrapper.sh up -d meet_app
 ```
+
+This builds two Docker images on first run (LiveKit server and Django backend), then starts 3 services. **Expected wait: 3-10 minutes on first run** (image builds pull dependencies; subsequent runs use cache and take ~1 minute).
+
+Verify containers:
+
+```bash
+docker compose -f meet_app/docker-compose.yml ps
+```
+
+Expected: `visio-livekit` and `visio-backend` show `healthy`, `visio-frontend` shows `running`.
+
+**Verification URL:** Open `https://meet.twake.local` in your browser — you should see the Meet video conferencing interface.
+
+> **Note:** LiveKit binds ports 7880 and 7881 to the host for WebRTC. If another service is using these ports, Meet will fail to start. Check with `sudo ss -tlnp sport = :7880` before starting.
+
+#### Step 5: LinShare Application (Optional — requires Linagora registry)
+
+LinShare uses 4 Docker images from Linagora's private registry (`docker-registry.linagora.com:5000`). If you do not have Linagora credentials (see [Docker Registry Access](#docker-registry-access) in Prerequisites), **skip this step** — all other services work without LinShare.
+
+If you have registry access and are logged in:
+
+```bash
+./wrapper.sh up -d linshare_app
+```
+
+Verify: Open `https://linshare.twake.local` in your browser.
 
 #### Step 6: Start Calendar Application
 
 ```bash
-cd calendar_app
-./compose-wrapper.sh up -d
-cd ..
+./wrapper.sh up -d calendar_app
 ```
+
+This generates configuration files from templates, starts 7 services (CalDAV server, Java backend, and 5 frontend UIs), then imports the Twake CA certificate into the Java backend's trust store. **Expected wait: 3-5 minutes** (the Java backend has a 60-second startup grace period, plus a post-start CA import and restart).
+
+Verify containers:
+
+```bash
+docker compose -f calendar_app/docker-compose.yml ps
+```
+
+Expected: `tcalendar-side-service` shows `healthy`. Other containers (sabre_dav, frontends) show `running` (they have no health checks).
+
+**Verification URL:** Open `https://calendar.twake.local` in your browser — you should see the Calendar interface.
 
 #### Step 7: Start TMail Application
 
