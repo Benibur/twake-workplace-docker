@@ -357,7 +357,15 @@ sudo ss -tlnp sport = :443
 If either port is in use, choose one of:
 
 - **Option A:** Stop the conflicting service — identify it from the `ss` output and run `sudo systemctl stop <service>` or `docker stop <container>`.
-- **Option B:** Edit `twake_auth/docker-compose.yml` and change the `80:80` port mapping to `8080:80` (Traefik will then listen on port 8080 instead of 80).
+- **Option B:** Change Traefik's host ports in `.env` to avoid the conflict. For example, if port 80 is taken:
+  ```
+  TRAEFIK_HTTP_PORT=8080
+  ```
+  If port 443 is also taken:
+  ```
+  TRAEFIK_HTTPS_PORT=8443
+  ```
+  Only the host-side port changes — Traefik still listens on 80/443 internally. Access services at `https://auth.twake.local:8443` instead of `https://auth.twake.local`.
 
 Once ports are free (or you have chosen Option B), start the auth layer:
 
