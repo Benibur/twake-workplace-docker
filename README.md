@@ -347,10 +347,46 @@ sudo docker logs <container_name> --tail 30
 
 #### Step 2: Start Authentication & Proxy Layer
 
+Traefik needs ports 80 and 443. Check if they are in use:
+
 ```bash
-cd twake_auth
-./compose-wrapper.sh up -d
-cd ..
+sudo ss -tlnp sport = :80
+sudo ss -tlnp sport = :443
+```
+
+If either port is in use, choose one of:
+
+- **Option A:** Stop the conflicting service — identify it from the `ss` output and run `sudo systemctl stop <service>` or `docker stop <container>`.
+- **Option B:** Edit `twake_auth/docker-compose.yml` and change the `80:80` port mapping to `8080:80` (Traefik will then listen on port 8080 instead of 80).
+
+Once ports are free (or you have chosen Option B), start the auth layer:
+
+```bash
+./wrapper.sh up -d twake_auth
+```
+
+This generates LemonLDAP config, checks SSL certificates, starts 3 services (Traefik, LemonLDAP SSO, Docker socket proxy), waits for LemonLDAP to become healthy, and rotates OIDC keys. **Expected wait: 2-5 minutes** (LemonLDAP has a 2-minute startup grace period).
+
+Verify all 3 containers are healthy:
+
+```bash
+sudo docker compose -f twake_auth/docker-compose.yml ps
+```
+
+All 3 containers should show `healthy` in the STATUS column.
+
+**Verification URLs** (browser CA trust from the SSL section above must be completed first):
+
+- `https://auth.twake.local` — SSO login portal
+- `https://manager.twake.local` — LemonLDAP admin interface
+- `https://traefik.twake.local` — Traefik dashboard
+
+**Login test:** Open `https://auth.twake.local` and log in with username `user1` and password `user1`. A successful login confirms the full chain: Traefik routing → LemonLDAP SSO → LDAP authentication.
+
+If containers show `unhealthy` after 5 minutes, check logs:
+
+```bash
+sudo docker logs <container_name> --tail 30
 ```
 
 #### Step 3: Start Meet Application
