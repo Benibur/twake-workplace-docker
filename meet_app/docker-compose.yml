@@ -60,7 +60,7 @@ services:
 
       LIVEKIT_API_KEY: 9f3b2c7a8e6d4f1c
       LIVEKIT_API_SECRET: 6a9d0a3f5e4b8c2f9a7d6e3c1b4f8a2e
-      LIVEKIT_API_URL: http://localhost:7880
+      LIVEKIT_API_URL: http://livekit:7880
       LIVEKIT_VERIFY_SSL: False
       ALLOW_UNREGISTERED_ROOMS: false
       FRONTEND_SILENCE_LIVEKIT_DEBUG: False
