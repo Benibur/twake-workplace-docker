@@ -85,7 +85,7 @@ Plans:
   3. onlyoffice_app starts and OnlyOffice responds at its documented URL
   4. calendar_app starts and the Calendar UI is reachable at its documented URL
   5. Each application's deployment step has a verification URL in the README
-**Plans:** 2 plans
+**Plans:** 1/2 plans executed
 Plans:
 - [ ] 05-01-PLAN.md — Create OnlyOffice compose-wrapper.sh, deploy OnlyOffice, rewrite README Steps 3-6 with correct order and LinShare skip
 - [ ] 05-02-PLAN.md — Deploy Meet and Calendar, verify all 3 core apps accessible in browser
@@ -125,6 +125,6 @@ Phases execute sequentially in numeric order: 1 -> 2 -> 3 -> 4 -> 5 -> 6 -> 7
 | 2. SSL & Network Foundation | 1/1 | Complete   | 2026-03-20 |
 | 3. Database Layer | 1/1 | Complete   | 2026-03-22 |
 | 4. Auth & Proxy Layer | 1/1 | Complete   | 2026-03-22 |
-| 5. Core Applications | 0/2 | Not started | - |
+| 5. Core Applications | 1/2 | In Progress|  |
 | 6. Remaining Applications | 0/? | Not started | - |
 | 7. Documentation & Validation Consolidation | 0/? | Not started | - |

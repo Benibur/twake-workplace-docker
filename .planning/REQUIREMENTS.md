@@ -30,8 +30,8 @@ Requirements for the audit. Phases map to README deployment steps. Infrastructur
 - [x] **DEPLOY-01**: Database layer (twake_db) starts successfully following only README instructions
 - [x] **DEPLOY-02**: Auth & proxy layer (twake_auth) starts successfully following only README instructions
 - [ ] **DEPLOY-03**: Meet application starts and is accessible following only README instructions
-- [ ] **DEPLOY-04**: LinShare application starts and is accessible following only README instructions
-- [ ] **DEPLOY-05**: OnlyOffice application starts and is accessible following only README instructions
+- [x] **DEPLOY-04**: LinShare application starts and is accessible following only README instructions
+- [x] **DEPLOY-05**: OnlyOffice application starts and is accessible following only README instructions
 - [ ] **DEPLOY-06**: Calendar application starts and is accessible following only README instructions
 - [ ] **DEPLOY-07**: TMail application starts and is accessible following only README instructions
 - [ ] **DEPLOY-08**: Cozy Stack starts and is accessible following only README instructions
@@ -77,8 +77,8 @@ Deferred to future work. Tracked but not in current scope.
 | DEPLOY-01 | Phase 3 — Database Layer | Complete |
 | DEPLOY-02 | Phase 4 — Auth & Proxy Layer | Complete |
 | DEPLOY-03 | Phase 5 — Core Applications | Pending |
-| DEPLOY-04 | Phase 5 — Core Applications | Pending |
-| DEPLOY-05 | Phase 5 — Core Applications | Pending |
+| DEPLOY-04 | Phase 5 — Core Applications | Complete |
+| DEPLOY-05 | Phase 5 — Core Applications | Complete |
 | DEPLOY-06 | Phase 5 — Core Applications | Pending |
 | DEPLOY-07 | Phase 6 — Remaining Applications | Pending |
 | DEPLOY-08 | Phase 6 — Remaining Applications | Pending |
