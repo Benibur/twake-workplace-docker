@@ -33,10 +33,10 @@ Requirements for the audit. Phases map to README deployment steps. Infrastructur
 - [x] **DEPLOY-04**: LinShare application starts and is accessible following only README instructions
 - [x] **DEPLOY-05**: OnlyOffice application starts and is accessible following only README instructions
 - [x] **DEPLOY-06**: Calendar application starts and is accessible following only README instructions
-- [ ] **DEPLOY-07**: TMail application starts and is accessible following only README instructions
+- [x] **DEPLOY-07**: TMail application starts and is accessible following only README instructions
 - [ ] **DEPLOY-08**: Cozy Stack starts and is accessible following only README instructions
 - [ ] **DEPLOY-09**: Chat application starts and is accessible following only README instructions
-- [ ] **DEPLOY-10**: Full stack runs together without port conflicts or resource exhaustion
+- [x] **DEPLOY-10**: Full stack runs together without port conflicts or resource exhaustion
 
 ### Infrastructure Fixes (Discovered During Deployment)
 
@@ -80,10 +80,10 @@ Deferred to future work. Tracked but not in current scope.
 | DEPLOY-04 | Phase 5 — Core Applications | Complete |
 | DEPLOY-05 | Phase 5 — Core Applications | Complete |
 | DEPLOY-06 | Phase 5 — Core Applications | Complete |
-| DEPLOY-07 | Phase 6 — Remaining Applications | Pending |
+| DEPLOY-07 | Phase 6 — Remaining Applications | Complete |
 | DEPLOY-08 | Phase 6 — Remaining Applications | Pending |
 | DEPLOY-09 | Phase 6 — Remaining Applications | Pending |
-| DEPLOY-10 | Phase 6 — Remaining Applications | Pending |
+| DEPLOY-10 | Phase 6 — Remaining Applications | Complete |
 | DOC-01 | Phase 7 — Documentation & Validation Consolidation | Pending |
 | DOC-02 | Phase 7 — Documentation & Validation Consolidation | Pending |
 | DOC-03 | Phase 7 — Documentation & Validation Consolidation | Pending |

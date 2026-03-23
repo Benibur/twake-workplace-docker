@@ -3,13 +3,13 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: unknown
-stopped_at: Phase 6 context gathered
-last_updated: "2026-03-23T14:11:15.722Z"
+stopped_at: Completed 06-01-PLAN.md (TMail deployed, wrapper.sh fixed, chat -it bug fixed)
+last_updated: "2026-03-23T17:18:08.930Z"
 progress:
   total_phases: 7
   completed_phases: 5
-  total_plans: 6
-  completed_plans: 6
+  total_plans: 8
+  completed_plans: 7
 ---
 
 # Project State
@@ -19,11 +19,11 @@ progress:
 See: .planning/PROJECT.md (updated 2026-03-20)
 
 **Core value:** A newcomer must be able to deploy the entire Twake Workplace stack by following the README alone, without prior knowledge of the codebase or its internals.
-**Current focus:** Phase 05 — core-applications
+**Current focus:** Phase 06 — remaining-applications
 
 ## Current Position
 
-Phase: 05 (core-applications) — EXECUTING
+Phase: 06 (remaining-applications) — EXECUTING
 Plan: 2 of 2
 
 ## Performance Metrics
@@ -56,6 +56,7 @@ Plan: 2 of 2
 | Phase 05-core-applications P02 | 525606min | 2 tasks | 1 files |
 | Phase 05-core-applications P02 | 12min | 2 tasks | 1 files |
 | Phase 05-core-applications P02 | 30min+checkpoint | 3 tasks | 1 files |
+| Phase 06-remaining-applications P01 | 20min | 2 tasks | 3 files |
 
 ## Accumulated Context
 
@@ -79,6 +80,9 @@ Recent decisions affecting current work:
 - [Phase 05-core-applications]: LIVEKIT_API_URL fixed from localhost:7880 to livekit:7880 (Docker service DNS) — localhost in container context refers to the container itself
 - [Phase 05-core-applications]: compose-wrapper.sh uses sudo; executor bypasses it with direct docker compose (user in docker group) — identical deployment outcome
 - [Phase 05-core-applications]: SSO session conflict between Meet and Calendar is cookie/session artifact — documented as known behavior, use incognito/clean session for independent app testing
+- [Phase 06-remaining-applications]: chat -it TTY fix: docker exec -it -> -i removes TTY requirement for non-interactive shell
+- [Phase 06-remaining-applications]: linshare_app added to wrapper.sh REPOS, START_ORDER (after cozy_stack), and STOP_ORDER (before cozy_stack)
+- [Phase 06-remaining-applications]: TMail deployment bypasses compose-wrapper.sh sudo: direct envsubst + docker compose produces identical outcome
 
 ### Pending Todos
 
@@ -87,11 +91,11 @@ None yet.
 ### Blockers/Concerns
 
 - LinShare registry access documented with skip path in README Step 5 (DEPLOY-04 satisfied)
-- Cassandra timing validated in Phase 3: max_attempts=80 works; CouchDB, OpenSearch still need Phase 6 validation
-- `wrapper.sh` silently omits `linshare_app` from START_ORDER — known bug to fix in Phase 6
+- Cassandra timing validated in Phase 3: max_attempts=80 works; OpenSearch timing validated in Phase 6 (~2 min healthy)
+- linshare_app wrapper.sh omission fixed in 06-01
 
 ## Session Continuity
 
-Last session: 2026-03-23T14:11:15.720Z
-Stopped at: Phase 6 context gathered
-Resume file: .planning/phases/06-remaining-applications/06-CONTEXT.md
+Last session: 2026-03-23T17:18:08.928Z
+Stopped at: Completed 06-01-PLAN.md (TMail deployed, wrapper.sh fixed, chat -it bug fixed)
+Resume file: None
