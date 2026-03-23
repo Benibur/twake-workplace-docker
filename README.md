@@ -468,9 +468,25 @@ Expected: `tcalendar-side-service` shows `healthy`. Other containers (sabre_dav,
 #### Step 7: Start TMail Application
 
 ```bash
-cd tmail_app
-./compose-wrapper.sh up -d
-cd ..
+./wrapper.sh up -d tmail_app
+```
+
+> **Expected wait: 3-5 minutes.** OpenSearch needs ~2 minutes to become healthy, then tmail-backend checks Cassandra, RabbitMQ, and IMAP health before passing its own health check.
+
+**Verify containers:**
+
+```bash
+docker compose -f tmail_app/docker-compose.yml ps
+```
+
+Expected: `opensearch` and `tmail-backend` show `healthy`. `tmail-web` and `phpldapadmin` show `running` (no health checks).
+
+**Verification URL:** Open `https://mail.twake.local` in your browser — you should see the TMail web email interface.
+
+You can also verify the JMAP endpoint:
+
+```bash
+curl -sk https://jmap.twake.local/.well-known/jmap | head -5
 ```
 
 #### Step 8: Start Cozy Stack
