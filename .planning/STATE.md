@@ -3,13 +3,13 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: unknown
-stopped_at: Completed 06-01-PLAN.md (TMail deployed, wrapper.sh fixed, chat -it bug fixed)
-last_updated: "2026-03-23T17:18:08.930Z"
+stopped_at: Completed 06-02-PLAN.md (Cozy Stack and Chat deployed, full stack verified)
+last_updated: "2026-03-23T17:46:41.414Z"
 progress:
   total_phases: 7
-  completed_phases: 5
+  completed_phases: 6
   total_plans: 8
-  completed_plans: 7
+  completed_plans: 8
 ---
 
 # Project State
@@ -57,6 +57,7 @@ Plan: 2 of 2
 | Phase 05-core-applications P02 | 12min | 2 tasks | 1 files |
 | Phase 05-core-applications P02 | 30min+checkpoint | 3 tasks | 1 files |
 | Phase 06-remaining-applications P01 | 20min | 2 tasks | 3 files |
+| Phase 06-remaining-applications P02 | 25min | 2 tasks | 1 files |
 
 ## Accumulated Context
 
@@ -83,6 +84,9 @@ Recent decisions affecting current work:
 - [Phase 06-remaining-applications]: chat -it TTY fix: docker exec -it -> -i removes TTY requirement for non-interactive shell
 - [Phase 06-remaining-applications]: linshare_app added to wrapper.sh REPOS, START_ORDER (after cozy_stack), and STOP_ORDER (before cozy_stack)
 - [Phase 06-remaining-applications]: TMail deployment bypasses compose-wrapper.sh sudo: direct envsubst + docker compose produces identical outcome
+- [Phase 06-remaining-applications]: Cozy patcher-cozy Exited(0) is correct behavior — runs once to create user instances then terminates
+- [Phase 06-remaining-applications]: Chat first-run build time documented as 5-15 minutes — two Docker images (tom and fed) built from source
+- [Phase 06-remaining-applications]: Full stack stability confirmed at 34 containers with no crash loops after all 9 service groups deployed
 
 ### Pending Todos
 
@@ -96,6 +100,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-03-23T17:18:08.928Z
-Stopped at: Completed 06-01-PLAN.md (TMail deployed, wrapper.sh fixed, chat -it bug fixed)
+Last session: 2026-03-23T17:46:41.412Z
+Stopped at: Completed 06-02-PLAN.md (Cozy Stack and Chat deployed, full stack verified)
 Resume file: None

@@ -17,7 +17,7 @@ Decimal phases appear between their surrounding integers in numeric order.
 - [x] **Phase 3: Database Layer** - twake_db starts cleanly and is verified healthy (completed 2026-03-22)
 - [x] **Phase 4: Auth & Proxy Layer** - twake_auth starts, LemonLDAP becomes healthy, SSL certs distributed (completed 2026-03-22)
 - [x] **Phase 5: Core Applications** - Meet, LinShare, OnlyOffice, and Calendar each start and are accessible (completed 2026-03-22)
-- [ ] **Phase 6: Remaining Applications** - TMail, Cozy Stack, and Chat start and are accessible; full stack runs together
+- [x] **Phase 6: Remaining Applications** - TMail, Cozy Stack, and Chat start and are accessible; full stack runs together (completed 2026-03-23)
 - [ ] **Phase 7: Documentation & Validation Consolidation** - README is self-sufficient, troubleshooting section complete, every fix validated end-to-end
 
 ## Phase Details
@@ -100,7 +100,7 @@ Plans:
   3. chat_app starts without the `docker exec -it` TTY failure and the Chat UI is reachable
   4. `./wrapper.sh up -d` starts all 9 service groups (including linshare_app) without silent omissions
   5. `docker compose ps` across all projects shows no containers in a crash-restart loop
-**Plans:** 1/2 plans executed
+**Plans:** 2/2 plans complete
 Plans:
 - [ ] 06-01-PLAN.md — Fix wrapper.sh (add linshare_app) and chat -it bug, deploy TMail, rewrite README Step 7
 - [ ] 06-02-PLAN.md — Deploy Cozy Stack and Chat, rewrite README Steps 8-9, verify full stack in browser
@@ -129,5 +129,5 @@ Phases execute sequentially in numeric order: 1 -> 2 -> 3 -> 4 -> 5 -> 6 -> 7
 | 3. Database Layer | 1/1 | Complete   | 2026-03-22 |
 | 4. Auth & Proxy Layer | 1/1 | Complete   | 2026-03-22 |
 | 5. Core Applications | 2/2 | Complete   | 2026-03-23 |
-| 6. Remaining Applications | 1/2 | In Progress|  |
+| 6. Remaining Applications | 2/2 | Complete   | 2026-03-23 |
 | 7. Documentation & Validation Consolidation | 0/? | Not started | - |
