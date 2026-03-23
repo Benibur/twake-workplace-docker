@@ -100,7 +100,10 @@ Plans:
   3. chat_app starts without the `docker exec -it` TTY failure and the Chat UI is reachable
   4. `./wrapper.sh up -d` starts all 9 service groups (including linshare_app) without silent omissions
   5. `docker compose ps` across all projects shows no containers in a crash-restart loop
-**Plans**: TBD
+**Plans:** 2 plans
+Plans:
+- [ ] 06-01-PLAN.md — Fix wrapper.sh (add linshare_app) and chat -it bug, deploy TMail, rewrite README Step 7
+- [ ] 06-02-PLAN.md — Deploy Cozy Stack and Chat, rewrite README Steps 8-9, verify full stack in browser
 
 ### Phase 7: Documentation & Validation Consolidation
 **Goal**: The README is self-sufficient end-to-end; every fix is validated by re-executing documented instructions; a troubleshooting section covers all encountered failure modes
@@ -126,5 +129,5 @@ Phases execute sequentially in numeric order: 1 -> 2 -> 3 -> 4 -> 5 -> 6 -> 7
 | 3. Database Layer | 1/1 | Complete   | 2026-03-22 |
 | 4. Auth & Proxy Layer | 1/1 | Complete   | 2026-03-22 |
 | 5. Core Applications | 2/2 | Complete   | 2026-03-23 |
-| 6. Remaining Applications | 0/? | Not started | - |
+| 6. Remaining Applications | 0/2 | Planned | - |
 | 7. Documentation & Validation Consolidation | 0/? | Not started | - |
