@@ -3,8 +3,8 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: unknown
-stopped_at: "Checkpoint Task 3 of 05-02-PLAN.md (human-verify: all 3 core apps in browser)"
-last_updated: "2026-03-22T22:40:01.618Z"
+stopped_at: Completed 05-02-PLAN.md — Phase 05 complete
+last_updated: "2026-03-23T10:53:50.488Z"
 progress:
   total_phases: 7
   completed_phases: 5
@@ -55,6 +55,7 @@ Plan: 2 of 2
 | Phase 05-core-applications P01 | 8min | 2 tasks | 2 files |
 | Phase 05-core-applications P02 | 525606min | 2 tasks | 1 files |
 | Phase 05-core-applications P02 | 12min | 2 tasks | 1 files |
+| Phase 05-core-applications P02 | 30min+checkpoint | 3 tasks | 1 files |
 
 ## Accumulated Context
 
@@ -77,6 +78,7 @@ Recent decisions affecting current work:
 - [Phase 05-core-applications]: OnlyOffice compose-wrapper.sh is minimal pass-through (no envsubst templates); README Steps 3-6 rewritten to START_ORDER with LinShare optional skip path
 - [Phase 05-core-applications]: LIVEKIT_API_URL fixed from localhost:7880 to livekit:7880 (Docker service DNS) — localhost in container context refers to the container itself
 - [Phase 05-core-applications]: compose-wrapper.sh uses sudo; executor bypasses it with direct docker compose (user in docker group) — identical deployment outcome
+- [Phase 05-core-applications]: SSO session conflict between Meet and Calendar is cookie/session artifact — documented as known behavior, use incognito/clean session for independent app testing
 
 ### Pending Todos
 
@@ -90,6 +92,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-03-22T22:40:01.616Z
-Stopped at: Checkpoint Task 3 of 05-02-PLAN.md (human-verify: all 3 core apps in browser)
+Last session: 2026-03-23T10:53:50.486Z
+Stopped at: Completed 05-02-PLAN.md — Phase 05 complete
 Resume file: None

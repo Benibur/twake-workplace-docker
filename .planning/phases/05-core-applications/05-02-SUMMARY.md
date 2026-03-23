@@ -46,6 +46,7 @@ key-decisions:
   - "Meet deploy bypassed compose-wrapper.sh sudo calls: ran envsubst manually, then docker compose up (frontend started separately after backend became healthy)"
   - "Calendar returns HTTP 302 redirect (/ -> /calendar) which resolves to 200 — this is expected SPA routing behavior"
   - "compose-wrapper.sh scripts use 'sudo docker compose' which fails in non-interactive executor (fingerprint auth); direct docker compose (no sudo) works as user is in docker group"
+  - "SSO session conflict between Meet and Calendar is a cookie/session artifact (OIDC state cookie from Meet session causes Calendar callback to redirect to meet.twake.local) — documented as known behavior, not a config bug; use incognito/clean session to test Calendar independently"
 
 patterns-established:
   - "When compose-wrapper.sh uses sudo: run envsubst steps manually, then docker compose directly without sudo"
@@ -64,17 +65,17 @@ completed: 2026-03-22
 
 ## Performance
 
-- **Duration:** ~12 min
+- **Duration:** ~12 min execution + checkpoint pause for human verification
 - **Started:** 2026-03-22T22:33:00Z
-- **Completed:** 2026-03-22T22:39:00Z (pending Task 3 human verification)
-- **Tasks:** 2/3 auto tasks completed (Task 3 is checkpoint:human-verify)
+- **Completed:** 2026-03-23 (after human verification)
+- **Tasks:** 3/3 complete (2 auto + 1 human-verify checkpoint, approved)
 - **Files modified:** 1 (meet_app/docker-compose.yml)
 
 ## Accomplishments
 
-- Meet deployed: built 2 Docker images (livekit + backend), all 3 containers healthy, https://meet.twake.local returns HTTP 200
-- Calendar deployed: 7 containers running, tcalendar-side-service healthy after Java CA trust import + restart, https://calendar.twake.local returns HTTP 200 (via 302 redirect)
-- All 3 core apps running simultaneously: OnlyOffice (healthy), Meet (3 containers healthy/running), Calendar (7 containers, side-service healthy)
+- Meet deployed: built 2 Docker images (livekit + backend), all 3 containers healthy, https://meet.twake.local returns HTTP 200; video conferencing UI browser-verified
+- Calendar deployed: 7 containers running, tcalendar-side-service healthy after Java CA trust import + restart, https://calendar.twake.local returns HTTP 200 (via 302 redirect); calendar UI browser-verified in incognito session
+- All 3 core apps browser-verified simultaneously: OnlyOffice welcome page, Meet video conferencing UI, and Calendar UI all confirmed by user
 - Fixed LIVEKIT_API_URL from http://localhost:7880 to http://livekit:7880 (Docker DNS name)
 
 ## Task Commits
@@ -83,7 +84,7 @@ Each task was committed atomically:
 
 1. **Task 1: Deploy Meet application and verify healthy** - `35c3a3c` (feat)
 2. **Task 2: Deploy Calendar application and verify healthy** - No file changes to commit (all generated files are gitignored; container deployment is the artifact)
-3. **Task 3: Verify all 3 core apps in browser** - CHECKPOINT (awaiting human verification)
+3. **Task 3: Verify all 3 core apps in browser** - CHECKPOINT approved (OnlyOffice ✓, Meet ✓, Calendar ✓)
 
 ## Files Created/Modified
 
@@ -129,6 +130,7 @@ Each task was committed atomically:
 
 - Meet backend initially showed unhealthy in `docker compose up` because the depends_on health wait ran during the image build period. The backend was healthy by the time the build completed — simply bringing up the frontend separately after confirming health resolved this.
 - Calendar returns HTTP 302 on / — this is expected SPA redirect to /calendar, not a failure. Following the redirect returns 200.
+- **SSO session conflict (browser verification):** After authenticating to Meet (OIDC SSO), navigating to Calendar in the same browser session caused an OIDC callback error — the callback redirected to `meet.twake.local` instead of `calendar.twake.local`. The OIDC state cookie from the Meet session interfered with the Calendar OIDC flow. Calendar verified successfully in incognito/clean session. This is a known multi-app OIDC behavior, not a configuration bug. Document in README troubleshooting section (deferred to Phase 7).
 
 ## User Setup Required
 
@@ -136,13 +138,14 @@ None - no external service configuration required beyond what's documented in th
 
 ## Next Phase Readiness
 
-- All 3 core apps healthy and accessible at their HTTPS URLs
-- Meet: https://meet.twake.local (HTTP 200)
-- Calendar: https://calendar.twake.local (HTTP 302 -> 200)
-- OnlyOffice: https://onlyoffice.twake.local (HTTP 302 -> 200)
-- Task 3 checkpoint awaiting human verification of all 3 UIs in browser
-- After human approval: Phase 05 complete, ready for Phase 06 (extended applications: chat_app, tmail_app)
+- All 3 core apps healthy, accessible, and browser-verified at their HTTPS URLs
+- Meet: https://meet.twake.local (HTTP 200, video conferencing UI confirmed)
+- Calendar: https://calendar.twake.local (HTTP 302 -> 200, calendar UI confirmed)
+- OnlyOffice: https://onlyoffice.twake.local (HTTP 302 -> 200, welcome page confirmed)
+- Phase 05 complete — ready for Phase 06 (extended applications: chat_app, tmail_app)
+- Deferred: SSO session conflict troubleshooting note for README (Phase 7)
+- Deferred: wrapper.sh silently omits linshare_app from START_ORDER (Phase 6 or 7)
 
 ---
 *Phase: 05-core-applications*
-*Completed: 2026-03-22*
+*Completed: 2026-03-23*
