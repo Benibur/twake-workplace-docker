@@ -606,6 +606,68 @@ Expected: 30+ containers running across all 9 service groups.
 
 - **Certificates**: SSL certificates are expected in `twake_auth/traefik/ssl/`.
 
+## Troubleshooting
+
+### Browser shows `NET::ERR_CERT_AUTHORITY_INVALID`
+
+**Cause:** The self-signed CA is not trusted in your browser.
+
+**Fix:** Import `twake_auth/traefik/ssl/root-ca.pem` into your browser — see [Trust the CA in Your Browser](#trust-the-ca-in-your-browser). If you regenerated certificates (Option B), re-import the new `root-ca.pem`. Restart the browser after importing.
+
+---
+
+### LinShare image pull fails (`access denied` or `unauthorized`)
+
+**Cause:** You are not logged into Linagora's private Docker registry.
+
+**Fix:** Run `docker login docker-registry.linagora.com:5000` and enter your Linagora credentials. If you do not have credentials, skip LinShare entirely — see [Step 5](#step-5-linshare-application-optional--requires-linagora-registry).
+
+---
+
+### OpenSearch or Cassandra crashes immediately (OOM)
+
+**Cause:** `vm.max_map_count` is not set, or the host has less than 16 GB of RAM available.
+
+**Fix:**
+1. Verify the kernel parameter: `sysctl vm.max_map_count` — must be `262144`
+2. If not set: `sudo sysctl -w vm.max_map_count=262144`
+3. Check available RAM: `free -h` — at least 16 GB total, 8 GB free recommended
+4. If RAM is low, stop unnecessary services or close other Docker stacks before deploying
+
+---
+
+### OIDC callback redirects to the wrong application
+
+**Cause:** LemonLDAP SSO session cookie from a prior OIDC flow interferes with the current login. For example, logging into Meet and then navigating to Calendar in the same browser session may redirect back to Meet.
+
+**Fix:** Use a separate incognito/private browser window for each application's independent SSO test. This is a known multi-app OIDC behavior with shared session cookies, not a misconfiguration.
+
+---
+
+### `DNS_PROBE_FINISHED_NXDOMAIN` on a Twake hostname
+
+**Cause:** The hostname is missing from `/etc/hosts`, or the entry was truncated during copy-paste.
+
+**Fix:**
+1. Open `/etc/hosts` and verify each Twake hostname has its own line starting with `127.0.0.1`
+2. Test with `ping -c1 <hostname>` — must resolve to `127.0.0.1`
+3. If entries appear present but still fail, re-copy the entire block from the [/etc/hosts Configuration](#etchosts-configuration) section — multi-hostname lines can silently break when copy-pasted from rendered Markdown
+
+---
+
+### Port 80 or 443 already in use (Traefik fails to start)
+
+**Cause:** Another service (nginx, Apache, Caddy, another Docker container) is already bound to port 80 or 443.
+
+**Fix:**
+1. Identify the conflicting service: `sudo ss -tlnp sport = :80` (or `:443`)
+2. **Option A:** Stop the conflicting service (`sudo systemctl stop <service>` or `docker stop <container>`)
+3. **Option B:** Change Traefik's host port in `.env` — set `TRAEFIK_HTTP_PORT=8880` and/or `TRAEFIK_HTTPS_PORT=8443`, then access services at `https://auth.twake.local:8443`
+
+See [Step 2](#step-2-start-authentication--proxy-layer) for full details.
+
+---
+
 ## Quick Start Guide
 
 Once everything is running:
