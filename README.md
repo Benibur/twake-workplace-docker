@@ -492,26 +492,69 @@ curl -sk https://jmap.twake.local/.well-known/jmap | head -5
 #### Step 8: Start Cozy Stack
 
 ```bash
-cd cozy_stack
-./compose-wrapper.sh up -d
-cd ..
+./wrapper.sh up -d cozy_stack
 ```
+
+> **Expected wait: 1-2 minutes.** Cozy Stack depends on CouchDB (already running in twake_db).
+
+**Verify containers:**
+
+```bash
+docker compose -f cozy_stack/docker-compose.yml ps
+```
+
+Expected: `cozyt` (cozy-stack) shows `healthy`. `patcher-cozy` shows `Exited (0)` — this is normal, it runs once to create user instances and then exits.
+
+**Verification URL:** Open `https://user1.twake.local` in your browser — you should be redirected to the Cozy home interface.
+
+> **Note:** Cozy embeds other Twake apps (Mail, Chat, Calendar) in iframes. If LinShare was skipped (Step 5), its iframe panel will appear blank — this is expected.
 
 #### Step 9: Start Chat Application
 
 ```bash
-cd chat_app
-./compose-wrapper.sh up -d
-cd ..
+./wrapper.sh up -d chat_app
 ```
+
+> **First run builds two Docker images (tom and fed). Expected wait: 5-15 minutes on first run.** Subsequent runs use the Docker layer cache and take ~1 minute.
+
+**Verify containers:**
+
+```bash
+docker compose -f chat_app/docker-compose.yaml ps
+```
+
+Expected: `chat_app-synapse-1` shows `healthy`. Other containers (tom, fed, chat frontend) show `running` (they have no health checks).
+
+**Verification URL:** Open `https://chat.twake.local/web/` in your browser — you should see the Twake Chat interface.
 
 ### 3. Verify Deployment
 
-Check that all services are running:
+Check that all service groups are running with no crash loops:
 
 ```bash
-docker ps
+docker ps --filter status=restarting
 ```
+
+An empty result means no containers are in crash loops. To verify the full stack:
+
+```bash
+docker ps --format "{{.Names}}" | wc -l
+```
+
+Expected: 30+ containers running across all 9 service groups.
+
+**Verification URLs (all should return HTTP 200):**
+
+| Service     | URL                                    |
+|-------------|----------------------------------------|
+| Auth        | https://auth.twake.local               |
+| OnlyOffice  | https://onlyoffice.twake.local         |
+| Calendar    | https://calendar.twake.local           |
+| Meet        | https://meet.twake.local               |
+| TMail       | https://mail.twake.local               |
+| Cozy        | https://user1.twake.local              |
+| Chat        | https://chat.twake.local/web/          |
+| Matrix      | https://matrix.twake.local/_matrix/static/ |
 
 - **Certificates**: SSL certificates are expected in `twake_auth/traefik/ssl/`.
 
