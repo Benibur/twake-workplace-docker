@@ -142,33 +142,71 @@ All services run on localhost behind a reverse proxy. Add the following entries 
 # sudo nano /etc/hosts  (or your preferred editor)
 
 # Auth, SSO, and reverse proxy
-127.0.0.1  auth.twake.local oauthcallback.twake.local manager.twake.local traefik.twake.local
+127.0.0.1  auth.twake.local
+127.0.0.1  oauthcallback.twake.local
+127.0.0.1  manager.twake.local
+127.0.0.1  traefik.twake.local
 
 # Account management
-127.0.0.1  account.twake.local contacts.twake.local
+127.0.0.1  account.twake.local
+127.0.0.1  contacts.twake.local
 
 # Meet (video conferencing)
 127.0.0.1  meet.twake.local
 
 # LinShare (file sharing — requires registry login, see below)
-127.0.0.1  linshare.twake.local admin-linshare.twake.local upload-request-linshare.twake.local
+127.0.0.1  linshare.twake.local
+127.0.0.1  admin-linshare.twake.local
+127.0.0.1  upload-request-linshare.twake.local
 
 # OnlyOffice (document editing)
 127.0.0.1  onlyoffice.twake.local
 
 # Calendar
-127.0.0.1  calendar.twake.local excal.twake.local calendar-ng.twake.local tcalendar-side-service.twake.local sabre-dav.twake.local
+127.0.0.1  calendar.twake.local
+127.0.0.1  excal.twake.local
+127.0.0.1  calendar-ng.twake.local
+127.0.0.1  tcalendar-side-service.twake.local
+127.0.0.1  sabre-dav.twake.local
 
 # TMail (email)
-127.0.0.1  mail.twake.local jmap.twake.local
+127.0.0.1  mail.twake.local
+127.0.0.1  jmap.twake.local
 
 # Chat (Matrix-based messaging)
-127.0.0.1  chat.twake.local matrix.twake.local tom.twake.local fed.twake.local
+127.0.0.1  chat.twake.local
+127.0.0.1  matrix.twake.local
+127.0.0.1  tom.twake.local
+127.0.0.1  fed.twake.local
 
 # Cozy Stack — user workspaces (user1, user2, user3)
-127.0.0.1  user1.twake.local user1-home.twake.local user1-linshare.twake.local user1-drive.twake.local user1-settings.twake.local user1-mail.twake.local user1-chat.twake.local user1-notes.twake.local user1-dataproxy.twake.local
-127.0.0.1  user2.twake.local user2-home.twake.local user2-linshare.twake.local user2-drive.twake.local user2-settings.twake.local user2-mail.twake.local user2-chat.twake.local user2-notes.twake.local user2-dataproxy.twake.local
-127.0.0.1  user3.twake.local user3-home.twake.local user3-linshare.twake.local user3-drive.twake.local user3-settings.twake.local user3-mail.twake.local user3-chat.twake.local user3-notes.twake.local user3-dataproxy.twake.local
+127.0.0.1  user1.twake.local
+127.0.0.1  user1-home.twake.local
+127.0.0.1  user1-linshare.twake.local
+127.0.0.1  user1-drive.twake.local
+127.0.0.1  user1-settings.twake.local
+127.0.0.1  user1-mail.twake.local
+127.0.0.1  user1-chat.twake.local
+127.0.0.1  user1-notes.twake.local
+127.0.0.1  user1-dataproxy.twake.local
+127.0.0.1  user2.twake.local
+127.0.0.1  user2-home.twake.local
+127.0.0.1  user2-linshare.twake.local
+127.0.0.1  user2-drive.twake.local
+127.0.0.1  user2-settings.twake.local
+127.0.0.1  user2-mail.twake.local
+127.0.0.1  user2-chat.twake.local
+127.0.0.1  user2-notes.twake.local
+127.0.0.1  user2-dataproxy.twake.local
+127.0.0.1  user3.twake.local
+127.0.0.1  user3-home.twake.local
+127.0.0.1  user3-linshare.twake.local
+127.0.0.1  user3-drive.twake.local
+127.0.0.1  user3-settings.twake.local
+127.0.0.1  user3-mail.twake.local
+127.0.0.1  user3-chat.twake.local
+127.0.0.1  user3-notes.twake.local
+127.0.0.1  user3-dataproxy.twake.local
 ```
 
 Verify that `/etc/hosts` is configured correctly:
@@ -445,7 +483,15 @@ If you have registry access and are logged in:
 ./wrapper.sh up -d linshare_app
 ```
 
-Verify: Open `https://linshare.twake.local` in your browser.
+Verify containers:
+
+```bash
+docker compose -f linshare_app/docker-compose.yml ps
+```
+
+Expected: `linshare-backend` shows `healthy`. Other LinShare containers (ui-user, ui-admin, ui-upload-request, clamav) show `running`.
+
+**Verification URL:** Open `https://linshare.twake.local` in your browser — you should see the LinShare login interface.
 
 #### Step 6: Start Calendar Application
 
@@ -555,6 +601,8 @@ Expected: 30+ containers running across all 9 service groups.
 | Cozy        | https://user1.twake.local              |
 | Chat        | https://chat.twake.local/web/          |
 | Matrix      | https://matrix.twake.local/_matrix/static/ |
+
+> **Note:** If you skipped Step 5 (LinShare), `https://linshare.twake.local` will return a 502 error — this is expected. The LinShare iframe in Cozy will also appear blank.
 
 - **Certificates**: SSL certificates are expected in `twake_auth/traefik/ssl/`.
 
