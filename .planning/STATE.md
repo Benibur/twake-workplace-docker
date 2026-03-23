@@ -3,13 +3,13 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: unknown
-stopped_at: Phase 7 context gathered
-last_updated: "2026-03-23T18:08:56.967Z"
+stopped_at: Completed 07-01-PLAN.md
+last_updated: "2026-03-23T18:39:08.902Z"
 progress:
   total_phases: 7
   completed_phases: 6
-  total_plans: 8
-  completed_plans: 8
+  total_plans: 10
+  completed_plans: 9
 ---
 
 # Project State
@@ -19,12 +19,12 @@ progress:
 See: .planning/PROJECT.md (updated 2026-03-20)
 
 **Core value:** A newcomer must be able to deploy the entire Twake Workplace stack by following the README alone, without prior knowledge of the codebase or its internals.
-**Current focus:** Phase 06 — remaining-applications
+**Current focus:** Phase 07 — documentation-validation-consolidation
 
 ## Current Position
 
-Phase: 06 (remaining-applications) — EXECUTING
-Plan: 2 of 2
+Phase: 07 (documentation-validation-consolidation) — EXECUTING
+Plan: 1 of 2
 
 ## Performance Metrics
 
@@ -58,6 +58,7 @@ Plan: 2 of 2
 | Phase 05-core-applications P02 | 30min+checkpoint | 3 tasks | 1 files |
 | Phase 06-remaining-applications P01 | 20min | 2 tasks | 3 files |
 | Phase 06-remaining-applications P02 | 25min | 2 tasks | 1 files |
+| Phase 07-documentation-validation-consolidation P01 | 3min | 3 tasks | 2 files |
 
 ## Accumulated Context
 
@@ -87,6 +88,9 @@ Recent decisions affecting current work:
 - [Phase 06-remaining-applications]: Cozy patcher-cozy Exited(0) is correct behavior — runs once to create user instances then terminates
 - [Phase 06-remaining-applications]: Chat first-run build time documented as 5-15 minutes — two Docker images (tom and fed) built from source
 - [Phase 06-remaining-applications]: Full stack stability confirmed at 34 containers with no crash loops after all 9 service groups deployed
+- [Phase 07-documentation-validation-consolidation]: /etc/hosts one-per-line format eliminates copy-paste truncation — one hostname per line is the only format safe across all Markdown renderers
+- [Phase 07-documentation-validation-consolidation]: AUDIT-REPORT.md organized by category (bugs/config/infra/docs/deferred) — more useful than chronological-by-phase view
+- [Phase 07-documentation-validation-consolidation]: Troubleshooting section placed after Verify Deployment, before Quick Start Guide — users consult it after completing deployment steps
 
 ### Pending Todos
 
@@ -100,6 +104,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-03-23T18:08:56.965Z
-Stopped at: Phase 7 context gathered
-Resume file: .planning/phases/07-documentation-validation-consolidation/07-CONTEXT.md
+Last session: 2026-03-23T18:39:08.900Z
+Stopped at: Completed 07-01-PLAN.md
+Resume file: None

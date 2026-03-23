@@ -21,9 +21,9 @@ Requirements for the audit. Phases map to README deployment steps. Infrastructur
 
 ### Documentation
 
-- [ ] **DOC-01**: README is rewritten as a self-sufficient deployment guide for first-time users
-- [ ] **DOC-02**: A troubleshooting section covers common deployment failures and fixes
-- [ ] **DOC-03**: Each deployment step includes a verification command to confirm success before proceeding
+- [x] **DOC-01**: README is rewritten as a self-sufficient deployment guide for first-time users
+- [x] **DOC-02**: A troubleshooting section covers common deployment failures and fixes
+- [x] **DOC-03**: Each deployment step includes a verification command to confirm success before proceeding
 
 ### Deployment Validation
 
@@ -40,7 +40,7 @@ Requirements for the audit. Phases map to README deployment steps. Infrastructur
 
 ### Infrastructure Fixes (Discovered During Deployment)
 
-- [ ] **INFRA-01**: All blockers discovered during deployment are fixed in scripts/config AND documented in README
+- [x] **INFRA-01**: All blockers discovered during deployment are fixed in scripts/config AND documented in README
 - [ ] **INFRA-02**: Every fix is validated by re-executing the documented instructions (newbie rule)
 
 ## v2 Requirements
@@ -84,10 +84,10 @@ Deferred to future work. Tracked but not in current scope.
 | DEPLOY-08 | Phase 6 — Remaining Applications | Complete |
 | DEPLOY-09 | Phase 6 — Remaining Applications | Complete |
 | DEPLOY-10 | Phase 6 — Remaining Applications | Complete |
-| DOC-01 | Phase 7 — Documentation & Validation Consolidation | Pending |
-| DOC-02 | Phase 7 — Documentation & Validation Consolidation | Pending |
-| DOC-03 | Phase 7 — Documentation & Validation Consolidation | Pending |
-| INFRA-01 | Phase 7 — Documentation & Validation Consolidation | Pending |
+| DOC-01 | Phase 7 — Documentation & Validation Consolidation | Complete |
+| DOC-02 | Phase 7 — Documentation & Validation Consolidation | Complete |
+| DOC-03 | Phase 7 — Documentation & Validation Consolidation | Complete |
+| INFRA-01 | Phase 7 — Documentation & Validation Consolidation | Complete |
 | INFRA-02 | Phase 7 — Documentation & Validation Consolidation | Pending |
 
 **Coverage:**

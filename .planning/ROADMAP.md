@@ -115,7 +115,7 @@ Plans:
   3. Troubleshooting section documents at minimum: cert trust failures, private registry access denied, memory exhaustion (OpenSearch/Cassandra), OIDC dependency failures, and `/etc/hosts` misconfiguration
   4. Every infrastructure fix made during Phases 1-6 has been re-validated by executing only the documented instructions (newbie rule confirmed)
   5. All fixes are committed together: script/config changes paired with their README documentation
-**Plans:** 2 plans
+**Plans:** 1/2 plans executed
 Plans:
 - [ ] 07-01-PLAN.md — Fix README gaps (/etc/hosts one-per-line, troubleshooting section, Step 5 verification) and create AUDIT-REPORT.md
 - [ ] 07-02-PLAN.md — Clean redeploy from scratch following only README instructions, human verification
@@ -133,4 +133,4 @@ Phases execute sequentially in numeric order: 1 -> 2 -> 3 -> 4 -> 5 -> 6 -> 7
 | 4. Auth & Proxy Layer | 1/1 | Complete   | 2026-03-22 |
 | 5. Core Applications | 2/2 | Complete   | 2026-03-23 |
 | 6. Remaining Applications | 2/2 | Complete   | 2026-03-23 |
-| 7. Documentation & Validation Consolidation | 0/2 | In progress | - |
+| 7. Documentation & Validation Consolidation | 1/2 | In Progress|  |
