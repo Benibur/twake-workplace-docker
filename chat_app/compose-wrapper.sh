@@ -52,4 +52,4 @@ if [ "$ACTION" != "up" ]; then
   exit 0
 fi
 
-sudo docker exec chat_app-synapse-1 update-ca-certificates
+sudo docker exec -i chat_app-synapse-1 update-ca-certificates
