@@ -59,7 +59,7 @@ Plans:
   3. Any blocker encountered during this step is fixed in the script or config and documented in the README before re-execution
 **Plans:** 1/1 plans complete
 Plans:
-- [ ] 03-01-PLAN.md — Fix known blockers (MongoDB healthcheck, RabbitMQ start_period, Cassandra timeout), deploy twake_db, verify 8 services healthy, update README Step 1
+- [x] 03-01-PLAN.md — Fix known blockers (MongoDB healthcheck, RabbitMQ start_period, Cassandra timeout), deploy twake_db, verify 8 services healthy, update README Step 1
 
 ### Phase 4: Auth & Proxy Layer
 **Goal**: twake_auth starts, Traefik is proxying requests, and LemonLDAP SSO becomes healthy following only README instructions
@@ -73,7 +73,7 @@ Plans:
   5. Any blocker encountered is fixed and documented before re-execution
 **Plans:** 1/1 plans complete
 Plans:
-- [ ] 04-01-PLAN.md — Resolve port 80 conflict, deploy twake_auth, verify 3 URLs + login, update README Step 2
+- [x] 04-01-PLAN.md — Resolve port 80 conflict, deploy twake_auth, verify 3 URLs + login, update README Step 2
 
 ### Phase 5: Core Applications
 **Goal**: OnlyOffice, Meet, and Calendar each start and serve their UI following only README instructions; LinShare skip path is documented for users without registry access
@@ -87,8 +87,8 @@ Plans:
   5. Each application's deployment step has a verification URL in the README
 **Plans:** 2/2 plans complete
 Plans:
-- [ ] 05-01-PLAN.md — Create OnlyOffice compose-wrapper.sh, deploy OnlyOffice, rewrite README Steps 3-6 with correct order and LinShare skip
-- [ ] 05-02-PLAN.md — Deploy Meet and Calendar, verify all 3 core apps accessible in browser
+- [x] 05-01-PLAN.md — Create OnlyOffice compose-wrapper.sh, deploy OnlyOffice, rewrite README Steps 3-6 with correct order and LinShare skip
+- [x] 05-02-PLAN.md — Deploy Meet and Calendar, verify all 3 core apps accessible in browser
 
 ### Phase 6: Remaining Applications
 **Goal**: TMail, Cozy Stack, and Chat start and are accessible; the full stack runs together without port conflicts or resource exhaustion
@@ -102,8 +102,8 @@ Plans:
   5. `docker compose ps` across all projects shows no containers in a crash-restart loop
 **Plans:** 2/2 plans complete
 Plans:
-- [ ] 06-01-PLAN.md — Fix wrapper.sh (add linshare_app) and chat -it bug, deploy TMail, rewrite README Step 7
-- [ ] 06-02-PLAN.md — Deploy Cozy Stack and Chat, rewrite README Steps 8-9, verify full stack in browser
+- [x] 06-01-PLAN.md — Fix wrapper.sh (add linshare_app) and chat -it bug, deploy TMail, rewrite README Step 7
+- [x] 06-02-PLAN.md — Deploy Cozy Stack and Chat, rewrite README Steps 8-9, verify full stack in browser
 
 ### Phase 7: Documentation & Validation Consolidation
 **Goal**: The README is self-sufficient end-to-end; every fix is validated by re-executing documented instructions; a troubleshooting section covers all encountered failure modes
@@ -115,7 +115,10 @@ Plans:
   3. Troubleshooting section documents at minimum: cert trust failures, private registry access denied, memory exhaustion (OpenSearch/Cassandra), OIDC dependency failures, and `/etc/hosts` misconfiguration
   4. Every infrastructure fix made during Phases 1-6 has been re-validated by executing only the documented instructions (newbie rule confirmed)
   5. All fixes are committed together: script/config changes paired with their README documentation
-**Plans**: TBD
+**Plans:** 2 plans
+Plans:
+- [ ] 07-01-PLAN.md — Fix README gaps (/etc/hosts one-per-line, troubleshooting section, Step 5 verification) and create AUDIT-REPORT.md
+- [ ] 07-02-PLAN.md — Clean redeploy from scratch following only README instructions, human verification
 
 ## Progress
 
@@ -130,4 +133,4 @@ Phases execute sequentially in numeric order: 1 -> 2 -> 3 -> 4 -> 5 -> 6 -> 7
 | 4. Auth & Proxy Layer | 1/1 | Complete   | 2026-03-22 |
 | 5. Core Applications | 2/2 | Complete   | 2026-03-23 |
 | 6. Remaining Applications | 2/2 | Complete   | 2026-03-23 |
-| 7. Documentation & Validation Consolidation | 0/? | Not started | - |
+| 7. Documentation & Validation Consolidation | 0/2 | In progress | - |
