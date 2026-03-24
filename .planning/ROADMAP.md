@@ -18,7 +18,7 @@ Decimal phases appear between their surrounding integers in numeric order.
 - [x] **Phase 4: Auth & Proxy Layer** - twake_auth starts, LemonLDAP becomes healthy, SSL certs distributed (completed 2026-03-22)
 - [x] **Phase 5: Core Applications** - Meet, LinShare, OnlyOffice, and Calendar each start and are accessible (completed 2026-03-22)
 - [x] **Phase 6: Remaining Applications** - TMail, Cozy Stack, and Chat start and are accessible; full stack runs together (completed 2026-03-23)
-- [ ] **Phase 7: Documentation & Validation Consolidation** - README is self-sufficient, troubleshooting section complete, every fix validated end-to-end
+- [x] **Phase 7: Documentation & Validation Consolidation** - README is self-sufficient, troubleshooting section complete, every fix validated end-to-end (completed 2026-03-24)
 
 ## Phase Details
 
@@ -115,10 +115,10 @@ Plans:
   3. Troubleshooting section documents at minimum: cert trust failures, private registry access denied, memory exhaustion (OpenSearch/Cassandra), OIDC dependency failures, and `/etc/hosts` misconfiguration
   4. Every infrastructure fix made during Phases 1-6 has been re-validated by executing only the documented instructions (newbie rule confirmed)
   5. All fixes are committed together: script/config changes paired with their README documentation
-**Plans:** 1/2 plans executed
+**Plans:** 2/2 plans complete
 Plans:
-- [ ] 07-01-PLAN.md — Fix README gaps (/etc/hosts one-per-line, troubleshooting section, Step 5 verification) and create AUDIT-REPORT.md
-- [ ] 07-02-PLAN.md — Clean redeploy from scratch following only README instructions, human verification
+- [x] 07-01-PLAN.md — Fix README gaps (/etc/hosts one-per-line, troubleshooting section, Step 5 verification) and create AUDIT-REPORT.md
+- [x] 07-02-PLAN.md — Clean redeploy from scratch following only README instructions, human verification
 
 ## Progress
 
@@ -133,4 +133,4 @@ Phases execute sequentially in numeric order: 1 -> 2 -> 3 -> 4 -> 5 -> 6 -> 7
 | 4. Auth & Proxy Layer | 1/1 | Complete   | 2026-03-22 |
 | 5. Core Applications | 2/2 | Complete   | 2026-03-23 |
 | 6. Remaining Applications | 2/2 | Complete   | 2026-03-23 |
-| 7. Documentation & Validation Consolidation | 1/2 | In Progress|  |
+| 7. Documentation & Validation Consolidation | 2/2 | Complete   | 2026-03-24 |

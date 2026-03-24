@@ -2,14 +2,14 @@
 gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
-status: unknown
-stopped_at: Completed 07-01-PLAN.md
-last_updated: "2026-03-23T18:39:08.902Z"
+status: complete
+stopped_at: Completed 07-02-PLAN.md
+last_updated: "2026-03-24T00:00:00.000Z"
 progress:
   total_phases: 7
-  completed_phases: 6
+  completed_phases: 7
   total_plans: 10
-  completed_plans: 9
+  completed_plans: 10
 ---
 
 # Project State
@@ -23,8 +23,8 @@ See: .planning/PROJECT.md (updated 2026-03-20)
 
 ## Current Position
 
-Phase: 07 (documentation-validation-consolidation) — EXECUTING
-Plan: 1 of 2
+Phase: 07 (documentation-validation-consolidation) — COMPLETE
+Plan: 2 of 2 (ALL PLANS COMPLETE — PROJECT COMPLETE)
 
 ## Performance Metrics
 
@@ -59,6 +59,7 @@ Plan: 1 of 2
 | Phase 06-remaining-applications P01 | 20min | 2 tasks | 3 files |
 | Phase 06-remaining-applications P02 | 25min | 2 tasks | 1 files |
 | Phase 07-documentation-validation-consolidation P01 | 3min | 3 tasks | 2 files |
+| Phase 07-documentation-validation-consolidation P02 | ~120min | 2 tasks | 0 files |
 
 ## Accumulated Context
 
@@ -91,6 +92,9 @@ Recent decisions affecting current work:
 - [Phase 07-documentation-validation-consolidation]: /etc/hosts one-per-line format eliminates copy-paste truncation — one hostname per line is the only format safe across all Markdown renderers
 - [Phase 07-documentation-validation-consolidation]: AUDIT-REPORT.md organized by category (bugs/config/infra/docs/deferred) — more useful than chronological-by-phase view
 - [Phase 07-documentation-validation-consolidation]: Troubleshooting section placed after Verify Deployment, before Quick Start Guide — users consult it after completing deployment steps
+- [Phase 07-documentation-validation-consolidation]: LemonLDAP OIDC key rotation creates lmConf-2/3.json with LDAP_BASE_DN truncated to empty string — fix: delete those files and restart twake_auth; root cause is rotateOidcKeys losing envsubst'd values in derivative configs
+- [Phase 07-documentation-validation-consolidation]: Logout warning "problem in another application" after OIDC key rotation is expected — old-key tokens remain cached in OIDC clients; browser refresh resolves
+- [Phase 07-documentation-validation-consolidation]: Full stack validated at 31 containers, 0 crash loops, all 8 verification URLs accessible — INFRA-02 confirmed; README is self-sufficient end-to-end
 
 ### Pending Todos
 
@@ -104,6 +108,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-03-23T18:39:08.900Z
-Stopped at: Completed 07-01-PLAN.md
+Last session: 2026-03-24T00:00:00.000Z
+Stopped at: Completed 07-02-PLAN.md (PROJECT COMPLETE)
 Resume file: None

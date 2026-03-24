@@ -41,7 +41,7 @@ Requirements for the audit. Phases map to README deployment steps. Infrastructur
 ### Infrastructure Fixes (Discovered During Deployment)
 
 - [x] **INFRA-01**: All blockers discovered during deployment are fixed in scripts/config AND documented in README
-- [ ] **INFRA-02**: Every fix is validated by re-executing the documented instructions (newbie rule)
+- [x] **INFRA-02**: Every fix is validated by re-executing the documented instructions (newbie rule)
 
 ## v2 Requirements
 
@@ -88,7 +88,7 @@ Deferred to future work. Tracked but not in current scope.
 | DOC-02 | Phase 7 — Documentation & Validation Consolidation | Complete |
 | DOC-03 | Phase 7 — Documentation & Validation Consolidation | Complete |
 | INFRA-01 | Phase 7 — Documentation & Validation Consolidation | Complete |
-| INFRA-02 | Phase 7 — Documentation & Validation Consolidation | Pending |
+| INFRA-02 | Phase 7 — Documentation & Validation Consolidation | Complete |
 
 **Coverage:**
 - v1 requirements: 18 total
