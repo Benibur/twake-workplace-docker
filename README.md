@@ -58,6 +58,15 @@ Secure file sharing and storage.
 
 - **TMail**: Email application.
 
+### 9. Chat Application (`chat_app`)
+
+Matrix-based real-time messaging.
+
+- **Synapse**: Matrix homeserver (the protocol server).
+- **Twake Chat (Tom)**: Twake's messaging frontend wrapper.
+- **Federation Gateway (Fed)**: Inter-server federation bridge.
+- **Chat Frontend**: Web interface.
+
 ### Component's Structure
 
 Each component (application) in the PoC repository is defined as a separate Docker Compose project.
@@ -105,7 +114,7 @@ sudo sysctl -w vm.max_map_count=262144
 echo "vm.max_map_count=262144" | sudo tee -a /etc/sysctl.conf
 ```
 
-Verify: `sysctl vm.max_map_count` should output `vm.max_map_count = 262144`
+Verify: `sysctl vm.max_map_count` should output `vm.max_map_count = 262144` or higher. If the value is already above 262144 (e.g. `1048576`), no change is needed.
 
 ### Docker Permissions (sudo)
 
@@ -125,13 +134,18 @@ Copy the example environment file and adjust if needed:
 cp .env.example .env
 ```
 
-The default values work out of the box for local development with `twake.local`. Only 3 variables exist:
+The default values work out of the box for local development with `twake.local`. Three main variables configure the domain:
 
 - `BASE_DOMAIN` — the root domain for all services (default: `twake.local`)
 - `LDAP_BASE_DN` — LDAP distinguished name, must match `BASE_DOMAIN` (e.g., `dc=twake,dc=local`)
 - `MAIL_DOMAIN` — mail domain for TMail, typically the same as `BASE_DOMAIN`
 
 If you use a custom domain, update all three values to stay consistent.
+
+Two additional variables override Traefik's host ports (only change them if 80/443 are already in use — see [Step 2.2](#22-start-authentication--proxy-layer)):
+
+- `TRAEFIK_HTTP_PORT` (default: `80`)
+- `TRAEFIK_HTTPS_PORT` (default: `443`)
 
 ### /etc/hosts Configuration
 
@@ -154,7 +168,7 @@ All services run on localhost behind a reverse proxy. Add the following entries 
 # Meet (video conferencing)
 127.0.0.1  meet.twake.local
 
-# LinShare (file sharing — requires registry login, see below)
+# LinShare (file sharing)
 127.0.0.1  linshare.twake.local
 127.0.0.1  admin-linshare.twake.local
 127.0.0.1  upload-request-linshare.twake.local
@@ -216,19 +230,6 @@ Verify that `/etc/hosts` is configured correctly:
 ping -c1 auth.twake.local
 # Expected: PING auth.twake.local (127.0.0.1)
 ```
-
-### Docker Registry Access
-
-**Option A — With Linagora credentials (for LinShare):**
-
-```bash
-docker login docker-registry.linagora.com:5000
-# Enter your Linagora username and password when prompted
-```
-
-**Option B — Without Linagora credentials (skip LinShare):**
-
-If you do not have access to the Linagora Docker registry, skip the LinShare deployment step later. All other 8 service groups use public Docker Hub images and work without LinShare. Only 4 LinShare images require the private registry.
 
 ### Prerequisites Quick Check
 
@@ -333,7 +334,6 @@ This error is normal and expected — it means the network was already created o
 
 ### 2. Start Services
 
-- In order to pull Linshare components, you need to be logged in to Linagora Docker registry.
 - Modify the .env file to update the domain name, the default is `twake.local`.
 - To start the services, use the following script:
 
@@ -361,7 +361,7 @@ example:
 
 - If you want to start the services one by one, you can use the following commands:
 
-#### Step 1: Start Databases
+#### 2.1 Start Databases
 
 Start the database layer (8 services: LDAP, PostgreSQL, Valkey, CouchDB, MongoDB, RabbitMQ, Cassandra, MinIO):
 
@@ -374,7 +374,7 @@ This command pulls images, starts all 8 containers, and waits for each to pass i
 Verify all containers are healthy:
 
 ```bash
-sudo docker compose -f twake_db/docker-compose.yml ps
+sudo docker compose --env-file .env -f twake_db/docker-compose.yml ps
 ```
 
 All 8 containers should show `healthy` in the STATUS column. If any show `unhealthy` or `starting` after 5 minutes, check its logs:
@@ -383,7 +383,7 @@ All 8 containers should show `healthy` in the STATUS column. If any show `unheal
 sudo docker logs <container_name> --tail 30
 ```
 
-#### Step 2: Start Authentication & Proxy Layer
+#### 2.2 Start Authentication & Proxy Layer
 
 Traefik needs ports 80 and 443. Check if they are in use:
 
@@ -416,7 +416,7 @@ This generates LemonLDAP config, checks SSL certificates, starts 3 services (Tra
 Verify all 3 containers are healthy:
 
 ```bash
-sudo docker compose -f twake_auth/docker-compose.yml ps
+sudo docker compose --env-file .env -f twake_auth/docker-compose.yml ps
 ```
 
 All 3 containers should show `healthy` in the STATUS column.
@@ -435,25 +435,27 @@ If containers show `unhealthy` after 5 minutes, check logs:
 sudo docker logs <container_name> --tail 30
 ```
 
-#### Step 3: Start OnlyOffice Application
+#### 2.3 Start OnlyOffice Application
 
 ```bash
 ./wrapper.sh up -d onlyoffice_app
 ```
 
-This starts OnlyOffice Document Server and a configuration patcher. The patcher runs once to apply security settings, then exits. **Expected wait: 2-5 minutes** (Document Server has a 60-second startup grace period, plus the patcher runs after it is ready).
+This starts OnlyOffice Document Server and a configuration patcher. The patcher runs once to apply security settings, then exits.
+
+**Expected wait: 3-8 minutes.** Document Server has a 60-second startup grace period. The patcher then runs `apt-get update && apt-get install` **inside the running container** to add required packages, so its duration depends on your network bandwidth — it may exceed 5 minutes on slow links. If `patcher-onlyoffice` still shows `Up` after 8 minutes, check its logs with `docker logs patcher-onlyoffice --tail 30` to confirm it is still downloading packages (expect `Get: http://archive.ubuntu.com/...` lines).
 
 Verify containers:
 
 ```bash
-docker compose -f onlyoffice_app/docker-compose.yml ps
+docker compose --env-file .env -f onlyoffice_app/docker-compose.yml ps
 ```
 
 Expected: `onlyoffice-documentserver` shows `healthy`, `patcher-onlyoffice` shows `Exited (0)`.
 
 **Verification URL:** Open `https://onlyoffice.twake.local` in your browser — you should see the OnlyOffice welcome page.
 
-#### Step 4: Start Meet Application
+#### 2.4 Start Meet Application
 
 ```bash
 ./wrapper.sh up -d meet_app
@@ -464,7 +466,7 @@ This builds two Docker images on first run (LiveKit server and Django backend), 
 Verify containers:
 
 ```bash
-docker compose -f meet_app/docker-compose.yml ps
+docker compose --env-file .env -f meet_app/docker-compose.yml ps
 ```
 
 Expected: `visio-livekit` and `visio-backend` show `healthy`, `visio-frontend` shows `running`.
@@ -473,11 +475,9 @@ Expected: `visio-livekit` and `visio-backend` show `healthy`, `visio-frontend` s
 
 > **Note:** LiveKit binds ports 7880 and 7881 to the host for WebRTC. If another service is using these ports, Meet will fail to start. Check with `sudo ss -tlnp sport = :7880` before starting.
 
-#### Step 5: LinShare Application (Optional — requires Linagora registry)
+#### 2.5 Start LinShare Application
 
-LinShare uses 4 Docker images from Linagora's private registry (`docker-registry.linagora.com:5000`). If you do not have Linagora credentials (see [Docker Registry Access](#docker-registry-access) in Prerequisites), **skip this step** — all other services work without LinShare.
-
-If you have registry access and are logged in:
+LinShare images are pulled from Docker Hub (`linagora/linshare-*`) — no registry login required.
 
 ```bash
 ./wrapper.sh up -d linshare_app
@@ -486,14 +486,18 @@ If you have registry access and are logged in:
 Verify containers:
 
 ```bash
-docker compose -f linshare_app/docker-compose.yml ps
+docker compose --env-file .env -f linshare_app/docker-compose.yml ps
 ```
 
-Expected: `linshare-backend` shows `healthy`. Other LinShare containers (ui-user, ui-admin, ui-upload-request, clamav) show `running`.
+Expected: 6 containers total. `linshare_backend`, `linshare_ui-user`, `linshare_ui-admin`, and `linshare_thumbnail-server` show `healthy`. `linshare_ui-upload-request` and `linshare_clamav` show `running` (no healthcheck).
 
 **Verification URL:** Open `https://linshare.twake.local` in your browser — you should see the LinShare login interface.
 
-#### Step 6: Start Calendar Application
+> **Notes:**
+> - `linshare_thumbnail-server` pulls a ~1.85 GB image on first run — allow extra time and disk space.
+> - `ui-user` currently uses image tag `6.5.4-SNAPSHOT` (development build); `backend`, `ui-admin`, and `ui-upload-request` use stable tags.
+
+#### 2.6 Start Calendar Application
 
 ```bash
 ./wrapper.sh up -d calendar_app
@@ -504,14 +508,14 @@ This generates configuration files from templates, starts 7 services (CalDAV ser
 Verify containers:
 
 ```bash
-docker compose -f calendar_app/docker-compose.yml ps
+docker compose --env-file .env -f calendar_app/docker-compose.yml ps
 ```
 
 Expected: `tcalendar-side-service` shows `healthy`. Other containers (sabre_dav, frontends) show `running` (they have no health checks).
 
 **Verification URL:** Open `https://calendar.twake.local` in your browser — you should see the Calendar interface.
 
-#### Step 7: Start TMail Application
+#### 2.7 Start TMail Application
 
 ```bash
 ./wrapper.sh up -d tmail_app
@@ -522,7 +526,7 @@ Expected: `tcalendar-side-service` shows `healthy`. Other containers (sabre_dav,
 **Verify containers:**
 
 ```bash
-docker compose -f tmail_app/docker-compose.yml ps
+docker compose --env-file .env -f tmail_app/docker-compose.yml ps
 ```
 
 Expected: `opensearch` and `tmail-backend` show `healthy`. `tmail-web` and `phpldapadmin` show `running` (no health checks).
@@ -535,7 +539,7 @@ You can also verify the JMAP endpoint:
 curl -sk https://jmap.twake.local/.well-known/jmap | head -5
 ```
 
-#### Step 8: Start Cozy Stack
+#### 2.8 Start Cozy Stack
 
 ```bash
 ./wrapper.sh up -d cozy_stack
@@ -546,16 +550,14 @@ curl -sk https://jmap.twake.local/.well-known/jmap | head -5
 **Verify containers:**
 
 ```bash
-docker compose -f cozy_stack/docker-compose.yml ps
+docker compose --env-file .env -f cozy_stack/docker-compose.yml ps
 ```
 
 Expected: `cozyt` (cozy-stack) shows `healthy`. `patcher-cozy` shows `Exited (0)` — this is normal, it runs once to create user instances and then exits.
 
 **Verification URL:** Open `https://user1.twake.local` in your browser — you should be redirected to the Cozy home interface.
 
-> **Note:** Cozy embeds other Twake apps (Mail, Chat, Calendar) in iframes. If LinShare was skipped (Step 5), its iframe panel will appear blank — this is expected.
-
-#### Step 9: Start Chat Application
+#### 2.9 Start Chat Application
 
 ```bash
 ./wrapper.sh up -d chat_app
@@ -566,7 +568,7 @@ Expected: `cozyt` (cozy-stack) shows `healthy`. `patcher-cozy` shows `Exited (0)
 **Verify containers:**
 
 ```bash
-docker compose -f chat_app/docker-compose.yaml ps
+docker compose --env-file .env -f chat_app/docker-compose.yaml ps
 ```
 
 Expected: `chat_app-synapse-1` shows `healthy`. Other containers (tom, fed, chat frontend) show `running` (they have no health checks).
@@ -597,12 +599,11 @@ Expected: 30+ containers running across all 9 service groups.
 | OnlyOffice  | https://onlyoffice.twake.local         |
 | Calendar    | https://calendar.twake.local           |
 | Meet        | https://meet.twake.local               |
+| LinShare    | https://linshare.twake.local           |
 | TMail       | https://mail.twake.local               |
 | Cozy        | https://user1.twake.local              |
 | Chat        | https://chat.twake.local/web/          |
 | Matrix      | https://matrix.twake.local/_matrix/static/ |
-
-> **Note:** If you skipped Step 5 (LinShare), `https://linshare.twake.local` will return a 502 error — this is expected. The LinShare iframe in Cozy will also appear blank.
 
 - **Certificates**: SSL certificates are expected in `twake_auth/traefik/ssl/`.
 
@@ -616,11 +617,11 @@ Expected: 30+ containers running across all 9 service groups.
 
 ---
 
-### LinShare image pull fails (`access denied` or `unauthorized`)
+### LinShare image pull fails
 
-**Cause:** You are not logged into Linagora's private Docker registry.
+**Cause:** Transient network issue, Docker Hub rate limit, or stale cached image reference.
 
-**Fix:** Run `docker login docker-registry.linagora.com:5000` and enter your Linagora credentials. If you do not have credentials, skip LinShare entirely — see [Step 5](#step-5-linshare-application-optional--requires-linagora-registry).
+**Fix:** LinShare images now come from public Docker Hub (`linagora/linshare-*`) — no login required. Retry with `docker compose -f linshare_app/docker-compose.yml pull`. If rate-limited by Docker Hub, wait or authenticate with `docker login` (free account). If you see references to `docker-registry.linagora.com:5000`, you have stale images — rerun `docker compose pull` to fetch the new ones.
 
 ---
 
@@ -664,7 +665,7 @@ Expected: 30+ containers running across all 9 service groups.
 2. **Option A:** Stop the conflicting service (`sudo systemctl stop <service>` or `docker stop <container>`)
 3. **Option B:** Change Traefik's host port in `.env` — set `TRAEFIK_HTTP_PORT=8880` and/or `TRAEFIK_HTTPS_PORT=8443`, then access services at `https://auth.twake.local:8443`
 
-See [Step 2](#step-2-start-authentication--proxy-layer) for full details.
+See [Step 2.2](#22-start-authentication--proxy-layer) for full details.
 
 ---
 

@@ -50,7 +50,7 @@ services:
 
   valkey:
     image: bitnamilegacy/valkey
-    container_name: visio-valkey
+    container_name: twake-valkey
     environment:
       VALKEY_PASSWORD: valkeypass
     restart: unless-stopped

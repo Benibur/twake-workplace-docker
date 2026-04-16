@@ -4,6 +4,8 @@
 **Phases completed:** 7 (Prerequisites through Documentation and Validation Consolidation)
 **Core principle:** A newcomer must be able to deploy the entire Twake Workplace stack by following the README alone, without prior knowledge of the codebase or its internals.
 
+> **Post-audit update (2026-04-16):** Upstream commit `6743d0f` (merged 2026-04-08) switched LinShare images from the private registry `docker-registry.linagora.com:5000` to public Docker Hub (`linagora/linshare-*`). After rebasing on upstream `main`, the "LinShare skip path" findings in sections 4 (rows 68, 73) and Appendix (PREREQ-04) are obsolete — LinShare is now deployable by any user, the skip path and registry login documentation have been removed from the README. Upstream also added a Synapse `homeserver.yaml` copy fix to `chat_app/compose-wrapper.sh` (separate from the `-it` → `-i` TTY fix documented in section 1).
+
 ## Summary
 
 Nine service groups were audited by following the README from a clean state: prerequisites, SSL/network, databases (twake_db), auth/proxy (twake_auth), OnlyOffice, Meet, LinShare, Calendar, TMail, Cozy Stack, and Chat. Four runtime bugs were fixed (MongoDB healthcheck quoting, LIVEKIT_API_URL self-reference, chat TTY flag, and LDAP template placeholders), three configuration changes were made to address startup timing and port conflicts, two infrastructure gaps were closed (missing OnlyOffice wrapper and missing linshare_app registration), and eleven README improvements were applied across all deployment phases. The full stack reaches 34 containers with no crash loops.
